@@ -18,12 +18,19 @@
   const main = document.querySelector('main');
   const pages = [...main.children].filter(el => el.tagName === 'SECTION');
   const sourcePageCount = pages.length;
-  const frontBlank = document.createElement('section');
-  frontBlank.className = 'blank-front-page';
-  main.prepend(frontBlank);
-  pages.unshift(frontBlank);
+  const useFacingBlanks = window.innerWidth > 760;
+  if (useFacingBlanks) {
+    const frontBlank = document.createElement('section');
+    frontBlank.className = 'blank-front-page';
+    main.prepend(frontBlank);
+    pages.unshift(frontBlank);
+    const tocBlank = document.createElement('section');
+    tocBlank.className = 'blank-toc-page';
+    main.insertBefore(tocBlank, pages[2]);
+    pages.splice(2, 0, tocBlank);
+  }
   let backCover;
-  if (pages.length % 2 === 0) {
+  if (useFacingBlanks && pages.length % 2 === 0) {
     backCover = document.createElement('section');
     backCover.className = 'cover generated-back-cover';
     backCover.innerHTML = '<div class="back-cover-wordmark">Omni Intelligence</div><p>Understand Human Beyond Words</p>';
@@ -138,9 +145,10 @@
   const updateStatus = () => {
     const current = flip.getCurrentPageIndex();
     backCover?.classList.toggle('is-visible', current === pages.length - 1);
-    const visible = flip.getOrientation() === 'landscape' && current > 0 && current + 1 <= sourcePageCount ? 2 : 1;
-    const first = current > sourcePageCount ? '封底' : String(Math.max(1, current)).padStart(2, '0');
-    const second = visible === 2 ? '–' + String(current + 1).padStart(2, '0') : '';
+    const firstPage = useFacingBlanks ? current <= 1 ? 1 : current <= 3 ? 2 : current - 1 : current + 1;
+    const visible = useFacingBlanks && flip.getOrientation() === 'landscape' && current >= 4 && firstPage + 1 <= sourcePageCount ? 2 : 1;
+    const first = backCover && current === pages.length - 1 ? '封底' : String(firstPage).padStart(2, '0');
+    const second = visible === 2 ? '–' + String(firstPage + 1).padStart(2, '0') : '';
     status.textContent = `${first}${second} / ${String(sourcePageCount).padStart(2, '0')}`;
     notifyParent(false);
   };
@@ -154,7 +162,10 @@
     if (event.key === 'ArrowLeft') previousPage();
     if (event.key === 'ArrowRight') nextPage();
   });
-  window.addEventListener('resize', () => notifyParent(false));
+  window.addEventListener('resize', () => {
+    if ((window.innerWidth > 760) !== useFacingBlanks) location.reload();
+    else notifyParent(false);
+  });
   document.fonts?.ready.then(() => notifyParent(false));
   new ResizeObserver(() => notifyParent(false)).observe(stage);
 
