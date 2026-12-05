@@ -31,7 +31,7 @@
   let backCover;
   if (needBackCover) {
     backCover = document.createElement('section');
-    backCover.className = 'cover generated-back-cover';
+    backCover.className = 'generated-back-cover';
     backCover.innerHTML = '<div class="back-cover-wordmark">Omni Intelligence</div><p>Understand Human Beyond Words</p>';
     main.append(backCover);
     pages.push(backCover);
