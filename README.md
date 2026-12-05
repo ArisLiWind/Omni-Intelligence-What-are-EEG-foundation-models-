@@ -8,7 +8,7 @@
 
 右下角的“保存到 GitHub”可将本地修改提交到仓库中的 `edits.json`，供其他设备读取。该操作需要具备仓库 Contents 写入权限的 GitHub 细粒度令牌，令牌仅保留在当前浏览器标签页。也可先下载 JSON 修改备份。
 
-本地预览可在项目目录运行 `python3 -m http.server 8765`，再打开 `http://127.0.0.1:8765/`。若从独立仓库的 GitHub Pages 发布，可选择 `main` 分支根目录，网站地址为 `https://ArisLiWind.github.io/omni-intelligence-product-system/`。
+本地预览可在项目目录运行 `python3 -m http.server 8765`，再打开 `http://127.0.0.1:8765/`。若从独立仓库的 GitHub Pages 发布，可选择 `main` 分支根目录，网站地址为 `https://ArisLiWind.github.io/Omni-Intelligence-What-are-EEG-foundation-models-/`。
 
 规模、评测及产品状态来自原稿。模型排名是公司内部对比结果。硬件设备与同步能力按项目验证，展示内容不代表均已商品化。
 

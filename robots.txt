@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arisliwind.github.io/Omni-Intelligence-What-are-EEG-foundation-models-/sitemap.xml
