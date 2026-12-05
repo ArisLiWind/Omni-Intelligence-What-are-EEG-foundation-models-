@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html data-book="brand" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Omni Intelligence 全域智能｜企业品牌画册</title><meta name="description" content="了解全域智能的研究背景、Omni EEG 基座大模型、Omni Data 数据基础设施和产品体系。"/>
 <style>
-  section{padding:0!important;overflow:hidden;background:#faf9f6}
-  section .spread-l{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
-  section .spread-r{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
-  section.cover{background:#fff;padding:7%!important;overflow:hidden}
+  section:not(.cover){padding:0!important;overflow:hidden;background:#faf9f6}
+  section:not(.cover) .spread-l{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+  section:not(.cover) .spread-r{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
+  section.cover{background:#fff;padding:7%;aspect-ratio:210/297}
+  /* flipbook 模式下 manual-editor.js 会给 section 固定尺寸，这里只处理 standalone 模式 */
+  .flipbook section.cover{padding:7%;aspect-ratio:auto}
 </style>
 </head>
 <body>
