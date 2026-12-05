@@ -24,6 +24,7 @@
     tocBlank.className = 'blank-toc-page';
     main.insertBefore(tocBlank, pages[1]);
     pages.splice(1, 0, tocBlank);
+    pages[0].setAttribute('data-density', 'hard');
   }
   let backCover;
   if (useFacingBlanks && pages.length % 2 === 0) {
@@ -120,7 +121,7 @@
     startPage: Math.min(Math.max(0, Number(new URLSearchParams(location.search).get('page')) || 0), pages.length - 1),
     width: 794, height: 1123, size: 'stretch', minWidth: 300, maxWidth: 794,
     minHeight: 424, maxHeight: 1123, drawShadow: true, flippingTime: 850,
-    usePortrait: !useFacingBlanks, autoSize: true, maxShadowOpacity: 0.4, showCover: false,
+    usePortrait: !useFacingBlanks, autoSize: true, maxShadowOpacity: 0.4, showCover: true,
     mobileScrollSupport: true, disableFlipByClick: false
   });
   flip.loadFromHTML(pages);
