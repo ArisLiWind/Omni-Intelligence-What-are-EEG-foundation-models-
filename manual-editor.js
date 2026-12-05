@@ -19,6 +19,8 @@
   const pages = [...main.children].filter(el => el.tagName === 'SECTION');
   const sourcePageCount = pages.length;
   const useFacingBlanks = window.innerWidth > 760;
+  // 先决定要不要封底（基于原始页数，不受 tocBlank 插入影响）
+  const needBackCover = useFacingBlanks && sourcePageCount % 2 === 0;
   if (useFacingBlanks) {
     const tocBlank = document.createElement('section');
     tocBlank.className = 'blank-toc-page';
@@ -27,7 +29,7 @@
     pages[0].setAttribute('data-density', 'hard');
   }
   let backCover;
-  if (useFacingBlanks && pages.length % 2 === 0) {
+  if (needBackCover) {
     backCover = document.createElement('section');
     backCover.className = 'cover generated-back-cover';
     backCover.innerHTML = '<div class="back-cover-wordmark">Omni Intelligence</div><p>Understand Human Beyond Words</p>';
