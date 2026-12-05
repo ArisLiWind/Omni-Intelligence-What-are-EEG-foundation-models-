@@ -1,27 +1,663 @@
 <!DOCTYPE html>
+<html data-book="brand" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Omni Intelligence 全域智能｜企业品牌画册</title><meta name="description" content="了解全域智能的研究背景、Omni EEG 基座大模型、Omni Data 数据基础设施和产品体系。"/>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ddd;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#171717}main{max-width:794px;margin:auto}section{aspect-ratio:210/297;background:#faf9f6;padding:7%;position:relative;margin:18px 0;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}footer{margin-top:auto;border-top:1px solid #ccc;padding-top:2cqw;font-size:1.6cqw;letter-spacing:.08em;display:flex;justify-content:flex-end}h1{font-size:7cqw;line-height:1.15;letter-spacing:-.04em;margin:5cqw 0 2cqw}.intro{color:#555;margin-bottom:2.5cqw}
+.cover{background:#fff;align-items:flex-start;justify-content:flex-end;color:#171717}section:not(.cover) .ribbon{display:none}
+.ai-v2 h1{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:9.2cqw;font-weight:700;letter-spacing:0;margin:2.5cqw 0 3cqw}.ai-v2 .ai-rule{width:7cqw;height:.45cqw;margin-bottom:4cqw}.ai-v2 .ai-intro{font-size:2.9cqw;line-height:1.55}.ai-v2 .ai-flow{height:52cqw;margin-top:17cqw}
+/* ====== REUSABLE LAYOUTS ====== */
+.page{background:#fff;padding:5%!important}.page header{display:flex;justify-content:space-between;border:none;padding-bottom:0;margin-bottom:2cqw}.page header .ch-num{color:#f45119;font-size:2.2cqw;font-weight:700}.page header .ch-page{color:#666;font-size:2.2cqw}.page h1{font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif;font-size:5.8cqw;font-weight:800;letter-spacing:0;line-height:1.2;margin:1cqw 0 1.2cqw}.page .ch-sub{font-size:2.4cqw;color:#444;line-height:1.55;margin:0 0 2.5cqw}.page .pg{font-size:2.2cqw;color:#666}.place{background:#eee;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#999;font-size:1.9cqw}.num-big{color:#f45119;font-size:6.8cqw;font-weight:800;line-height:1;margin:0}.num-big.green{color:#2e8b57}.num-sub{font-size:2.1cqw;color:#666;margin-top:.4cqw;display:block}.orange{color:#f45119}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #ddd}.grid3 div{padding:1.2cqw;border-right:1px solid #ddd}.grid3 div:last-child{border-right:none}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw}.row-sep{border-top:1px solid #ddd;margin-top:2cqw;padding-top:1.2cqw;font-size:2cqw;color:#444}.col-sep{border-top:1px solid #ccc;margin:1.5cqw 0}
+/* ====== COVER ====== */
+.cover .wordmark{font-size:3cqw;letter-spacing:.13em;font-weight:bold}.cover h1{font-size:9cqw;margin:1cqw 0}.cover .ribbon{margin-top:8cqw}.cover .tag{font-size:4cqw}
+/* ====== TOC v2 ====== */
+.toc-v2{background:#faf9f6}.toc-v2 h1{font-size:11cqw;font-weight:800;letter-spacing:-.02em;margin:6cqw 0 0}.toc-v2 .toc-sub{color:#f45119;font-size:3.2cqw;margin:0 0 6cqw}.toc-v2 .toc-item{display:flex;align-items:baseline;gap:3cqw;padding:1.1cqw 0;border-top:1px solid #ddd}.toc-v2 .toc-num{color:#f45119;font-size:2.4cqw;font-weight:700;min-width:6cqw;flex:none}.toc-v2 .toc-title{font-size:2.9cqw;font-weight:600;flex:1}.toc-v2 .toc-page{color:#666;font-size:2.4cqw}
+/* ====== CH 01 (left: Neuralink curve) ====== */
+.ch01 h1{font-size:6.6cqw}.ch01 .cap-box h3{font-size:2.6cqw;margin:1cqw 0 .4cqw}.ch01 .cap-box p{font-size:2.1cqw;color:#666;margin:0}.ch01 .q-line{border-top:1px solid #ddd;margin:3cqw 0;padding-top:2.5cqw}.ch01 .q-line h3{font-size:2.6cqw;margin:0}.ch01 .curve-wrap{position:relative;height:18cqw;margin-top:1cqw}.ch01 .curve-wrap svg{width:100%;height:100%}.ch01 .curve-label{position:absolute;bottom:0;font-size:2cqw;color:#333}.ch01 .curve-label.l{left:8%}.ch01 .curve-label.r{right:8%}
+/* ====== CH 02 (team) ====== */
+.ch02-portrait{display:grid;grid-template-columns:14cqw 1fr;gap:2cqw;margin:2cqw 0;padding-bottom:2.5cqw;border-bottom:1px solid #ddd}.ch02-portrait .p-photo{background:#eee;aspect-ratio:3/4;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#999;font-size:1.6cqw}.ch02-portrait .p-name{font-size:3.2cqw;font-weight:700;margin:.3cqw 0}.ch02-portrait .p-role{font-size:2.1cqw;color:#555;margin-bottom:1.2cqw}.ch02-portrait .p-years{color:#f45119;font-size:3.8cqw;font-weight:800}.ch02-portrait .p-years-sub{font-size:2cqw;color:#555;margin:.4cqw 0}.ch02-portrait .p-bio{font-size:1.9cqw;color:#666}.ch02-stat b{color:#f45119;font-size:4.8cqw;font-weight:800;display:block;line-height:1}.ch02-stat small{font-size:2cqw;color:#666;display:block;margin-top:.6cqw}.ch02-stat p{font-size:1.65cqw;color:#888;margin-top:1cqw;line-height:1.45}
+.ch02-logos{display:flex;flex-direction:column;border-top:1px solid #ddd;margin-top:2cqw}.ch02-logo{display:grid;grid-template-columns:14cqw 1fr;gap:2cqw;border-bottom:1px solid #ddd;padding:1.3cqw 0}.ch02-logo .l-box{background:#333;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.8cqw;font-weight:700;aspect-ratio:1;border-radius:2px;line-height:1.2}.ch02-logo .l-title{font-size:2.2cqw;color:#333;margin:0 0 .4cqw;font-weight:600}.ch02-logo .l-desc{font-size:1.95cqw;color:#555;margin:0;line-height:1.45}
+/* ====== CH 03: Brain decode + BrainGPT ====== */
+.ch03-flow{display:flex;align-items:center;gap:1.5cqw;margin:2cqw 0}.ch03-flow .box{border:1px solid #ccc;background:#fff;padding:1.2cqw 1.8cqw;font-size:2cqw;text-align:center;line-height:1.3;border-radius:2px}.ch03-flow .box.orange{border-color:#f45119;background:#fff7f2;color:#f45119;font-weight:600}.ch03-flow .arrow{color:#f45119;font-size:2.4cqw;font-weight:700}.ch03-brain-gpt{position:relative;margin:2.5cqw 0}.timeline-item{display:flex;align-items:center;gap:1.5cqw;padding:.8cqw 0;font-size:2.2cqw}.timeline-item .dot{width:1.2cqw;height:1.2cqw;border-radius:50%;background:#ccc;flex:none}.timeline-item.orange .dot{background:#f45119}.timeline-item.orange{color:#f45119;font-weight:600}.ch03-evolve{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;margin-top:1.5cqw}.ch03-evolve .col h3{font-size:2.1cqw;color:#555;margin:0 0 1cqw;font-weight:600}.ch03-evolve .box-row{display:flex;flex-direction:column;gap:.6cqw}.ch03-evolve .box-row .box{border:1px solid #ddd;padding:.8cqw 1.2cqw;font-size:1.9cqw;border-radius:2px;background:#fff}.ch03-evolve .box-row .box.orange{border-color:#f45119;background:#fff7f2;color:#171717;font-weight:600}.ch03-evolve .arrow-col{display:flex;align-items:center;justify-content:center;color:#f45119;font-size:3cqw}.ch03-slogan{margin-top:2cqw}.ch03-slogan .big{font-size:3.4cqw;font-weight:800;margin:.4cqw 0}.ch03-slogan .big .orange{color:#f45119}
+/* ====== CH 04: 基座模型架构 + 数据生产 ====== */
+.arch-top{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw}.arch-top .box{border:1px solid #ccc;padding:1.8cqw 2cqw;font-size:2.2cqw;text-align:center;border-radius:2px;background:#fff}.arch-top .box small{display:block;font-size:1.8cqw;color:#666;margin-top:.5cqw;font-weight:normal}.arch-center{border:1.5px solid #f45119;background:#fff7f2;color:#171717;padding:2.5cqw;margin:1.5cqw 0;text-align:center;font-size:2.8cqw;font-weight:700;border-radius:2px}.arch-center small{display:block;font-size:2cqw;color:#666;font-weight:normal;margin-top:.6cqw}.arch-arrow{display:flex;justify-content:center;color:#f45119;font-size:2.6cqw;margin:.4cqw 0}.arch-bottom{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw}.arch-bottom .box{border:1px solid #ccc;padding:1.8cqw 2cqw;font-size:2.2cqw;text-align:center;border-radius:2px;background:#fff}.arch-bottom .box small{display:block;font-size:1.8cqw;color:#666;margin-top:.5cqw;font-weight:normal}.arch-sub{margin-top:1.8cqw}.arch-sub h3{font-size:2.6cqw;margin:0;color:#171717}.arch-sub p{font-size:2.1cqw;color:#555;margin:.5cqw 0 0}.prod-stats{display:flex;gap:4cqw;align-items:flex-end}.prod-stats .big{font-size:9.5cqw;font-weight:800;color:#f45119;line-height:1}.prod-stats .big small{font-size:3cqw;margin-left:.5cqw;color:#171717;font-weight:600}.prod-stats .sub{font-size:2.2cqw;color:#555;margin-bottom:1.2cqw}.prod-features{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #ccc;margin-top:2cqw}.prod-features div{border-right:1px solid #ccc;padding:1.4cqw 1cqw;font-size:2cqw;text-align:center}.prod-features div:last-child{border-right:none}.prod-hw{margin-top:2cqw}.prod-hw h3{font-size:2.4cqw;margin:0 0 1.2cqw}.prod-hw .grid4 .place{aspect-ratio:4/3;font-size:1.6cqw}
+/* ====== CH 05: 数据资产 ====== */
+.ch05-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5cqw}.ch05-stat{padding:1.5cqw 0;border-top:1px solid #ddd}.ch05-stat .big{font-size:6.5cqw;font-weight:800;color:#f45119;line-height:1}.ch05-stat small{font-size:2.1cqw;color:#666;display:block;margin-top:.5cqw}.ch05-flow{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;margin-top:2cqw}.ch05-col h3{font-size:2.4cqw;color:#f45119;margin:0 0 .8cqw;font-weight:700}.ch05-col ul{list-style:none;padding:0;margin:0 0 1.2cqw}.ch05-col ul li{font-size:2cqw;color:#555;padding:.3cqw 0}.ch05-col .flow-arrow{color:#f45119;font-size:2.4cqw;text-align:center;margin:.6cqw 0}.ch05-col .flow-desc{font-size:1.95cqw;color:#444;font-weight:600}
+.ch05-right .big-place{aspect-ratio:16/10}.ch05-right .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.2cqw;margin-top:1.2cqw}.ch05-right .grid .place{aspect-ratio:4/3}.ch05-right .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;margin-top:1.2cqw}.ch05-right .grid2 .place{aspect-ratio:4/3}.ch05-right .big-bot{margin-top:1.2cqw}.ch05-right .big-bot .place{aspect-ratio:16/9}
+/* ====== CH 06: Omni EEG 基座模型 ====== */
+.ch06-inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}.ch06-inputs .box{border:1px solid #ddd;background:#fff;padding:1.2cqw;font-size:1.95cqw;text-align:center;border-radius:2px}.ch06-inputs .box small{display:block;font-size:1.6cqw;color:#888;margin-top:.3cqw}.ch06-arrow{display:flex;justify-content:center;color:#f45119;font-size:2.6cqw;margin:.6cqw 0}.ch06-core{border:1.5px solid #f45119;background:#fff7f2;padding:2cqw;margin:.5cqw 0;text-align:center;border-radius:2px}.ch06-core .title{color:#f45119;font-size:3.3cqw;font-weight:800;margin-bottom:1.2cqw}.ch06-core .row{font-size:2.1cqw;margin:.5cqw 0;color:#171717}.ch06-out-arrow{display:flex;justify-content:center;color:#f45119;font-size:2.6cqw;margin:.6cqw 0}.ch06-out{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.ch06-out .col h3{font-size:2.3cqw;margin:0 0 1cqw;color:#333}.ch06-out .col .row{display:flex;align-items:center;gap:1cqw;margin:.5cqw 0;font-size:1.95cqw;color:#555}.ch06-out .col .dot-line{display:flex;gap:.4cqw;margin:.3cqw 0}.ch06-out .col .dot-line .seg{width:3cqw;height:.5cqw;background:#333;border-radius:.5cqw}.ch06-out .col .dot-line .dot{width:.8cqw;height:.8cqw;background:#f45119;border-radius:50%}
+.ch06-cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;margin-top:1cqw}.ch06-cap{padding:1.8cqw 1.2cqw;border-radius:2px}.ch06-cap .cap-title{font-size:2.4cqw;color:#444;margin:0 0 1cqw}.ch06-cap .cap-big{font-size:5.5cqw;color:#f45119;font-weight:800;line-height:1;margin:.3cqw 0}.ch06-cap .cap-big small{font-size:2.2cqw;color:#666;font-weight:600;margin-left:.4cqw}.ch06-cap .cap-desc{font-size:1.9cqw;color:#555;margin-top:1cqw;line-height:1.45}
+/* ====== CH 07: Scaling Law ====== */
+.ch07-num-row{display:flex;align-items:flex-end;gap:2cqw;margin-bottom:2cqw}.ch07-num-row .big{font-size:6cqw;color:#f45119;font-weight:800;line-height:1}.ch07-num-row .arrow{color:#f45119;font-size:3cqw;font-weight:700;margin:0 .5cqw}.ch07-num-row .txt{font-size:2.2cqw;color:#666;margin-left:.5cqw}.ch07-compare{display:flex;align-items:center;gap:2cqw;margin:0 0 1cqw}.ch07-compare .label{font-size:2.1cqw;color:#555;min-width:15cqw}.ch07-compare .num{font-size:4.8cqw;font-weight:800;line-height:1}.ch07-compare .arrow-green{color:#2e8b57;font-size:2.4cqw;margin-left:.3cqw}
+.ch07-bars{border-top:1px solid #ccc;margin-top:1.5cqw;padding-top:1.5cqw}.ch07-bars h3{font-size:2.2cqw;color:#555;margin:0 0 1cqw;font-weight:600}.ch07-bars .grid{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.ch07-bars .grid .place{aspect-ratio:4/3;font-size:1.6cqw;margin-bottom:.5cqw}.ch07-bars .grid .label{font-size:1.85cqw;color:#555}
 
-<html data-book="brand" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Omni Intelligence 全域智能｜企业品牌画册</title><meta name="description" content="了解全域智能的研究背景、Omni EEG 基座大模型、Omni Data 数据基础设施和产品体系。"><style>*{box-sizing:border-box}body{margin:0;background:#ddd;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#171717}main{max-width:794px;margin:auto}section{aspect-ratio:210/297;background:#faf9f6;padding:7%;position:relative;margin:18px 0;overflow:hidden;display:flex;flex-direction:column;container-type:inline-size}header,footer{font-size:1.6cqw;letter-spacing:.08em;display:flex;justify-content:space-between}header{border-bottom:1px solid #ccc;padding-bottom:2cqw}footer{margin-top:auto;border-top:1px solid #ccc;padding-top:2cqw}h1{font-size:7cqw;line-height:1.15;letter-spacing:-.04em;margin:5cqw 0 2cqw}p{font-size:2.45cqw;line-height:1.65;margin:0}h2{font-size:3cqw;margin:0 0 1cqw}.intro{color:#555;margin-bottom:4cqw}.blocks{display:grid;gap:2.6cqw}.block{border-top:1px solid #ccc;padding-top:1.8cqw}.v1 .blocks{grid-template-columns:1fr 1fr}.v2 .block{display:grid;grid-template-columns:27% 1fr;gap:3cqw}.v3 .block:first-child{background:#242424;color:white;padding:3cqw}.stats{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;margin-bottom:3cqw}.stat{background:linear-gradient(125deg,#fce3d7,transparent);padding:2cqw;border-top:1px solid #ef581f}.stat b{font-size:6cqw;font-weight:400;display:block}.stat span{font-size:2cqw}.ribbon{height:5cqw;background:linear-gradient(105deg,#fff0,#f45119,#fff0);clip-path:polygon(0 0,100% 100%,100% 0,0 100%);margin:1cqw 0 3cqw}.cover{background:#f45119;color:white}.cover h1{font-size:10cqw;margin-top:14cqw}.cover .ribbon{height:25cqw;background:linear-gradient(110deg,#fff0,#fff9,#fff0)}.cover footer,.cover header{border-color:#fff6}.toc{display:flex;justify-content:space-between;border-top:1px solid #bbb;padding:2.6cqw 0;font-size:2.8cqw}.toc.sub{padding-left:5cqw;font-size:2.4cqw}@page{size:A4;margin:0}@media print{main{max-width:none}section{margin:0;width:210mm;height:297mm;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}section:last-child{break-after:auto}}
-section:not(.cover) .ribbon{display:none}section svg{flex-shrink:0} .stats .stat b{font-size:4.7cqw} .intro{margin-bottom:2.5cqw} .blocks{gap:2cqw} .block p{font-size:2.3cqw} footer{flex-shrink:0} .chapter{font-size:1.8cqw;color:#e65321;letter-spacing:.12em;margin-bottom:1cqw}.brand h1{margin:2cqw 0 2cqw;font-size:6.4cqw}.brand .intro{font-size:3.1cqw;color:#333;margin-bottom:4cqw}.brand .block p{font-size:2.6cqw}.brand .blocks{gap:3.2cqw}.brand .block h2{font-size:3.1cqw}.brand .stat b{font-size:6cqw}.brand .stat span{font-size:2.4cqw}.note{font-size:1.9cqw;color:#777;margin-top:3cqw}.brand footer{justify-content:flex-end}.cover .wordmark{font-size:3cqw;letter-spacing:.13em;font-weight:bold}.cover h1{font-size:9cqw}.cover .ribbon{margin-top:8cqw}.cover .tag{font-size:4cqw}.brand .diagram{margin:2cqw 0 4cqw}
-.toc{padding:1.65cqw 0;font-size:2.65cqw}.brand .blocks{gap:2.5cqw}.brand .block p{font-size:2.45cqw}.brand .diagram{margin:1cqw 0 2cqw}
-.model-ranking svg{max-height:25cqw;margin:0 0 1cqw!important}.model-ranking .stats{gap:1cqw;margin-bottom:1cqw}.model-ranking .stat{padding:1.2cqw}.model-ranking .blocks{gap:1.4cqw}.model-ranking .intro{margin-bottom:1.5cqw}.model-ranking .note{margin-top:1cqw}.bench-page .intro{margin-bottom:2cqw}.bench-page h1{margin-top:2cqw}.bench-page .stat{padding:1.2cqw}
-.lineflow{display:grid;gap:1.5cqw;margin:1cqw 0 4cqw}.flowline{display:flex;align-items:center;gap:1cqw}.flowline div{flex:1;border:1px solid #e65a24;padding:2cqw 1cqw;font-size:2.3cqw;text-align:center;background:#fff}.flowline span{color:#e65a24}.v2 .block h2{overflow-wrap:anywhere}.v2 .block p{overflow-wrap:anywhere}</style></head><body><link rel="stylesheet" href="manual.css"><main><section class="cover"><div class="wordmark">Omni Intelligence</div><h1>Omni<br/>Intelligence</h1><p class="tag">打造脑机接口基座大模型</p><div class="ribbon"></div><p>企业品牌画册</p><footer style="justify-content:flex-end">01</footer></section><section class="brand"><h1>目录</h1><p class="intro">CONTENTS</p><div class="toc"><span>01　让 AI 读懂大脑</span><span>03</span></div><div class="toc"><span>02　从 NCC Lab 到全域智能</span><span>04</span></div><div class="toc"><span>03　打造脑机接口基座大模型</span><span>05</span></div><div class="toc"><span>04　Omni EEG 基座大模型</span><span>06</span></div><div class="toc"><span>05　一个模型，多种解码能力</span><span>07</span></div><div class="toc"><span>06　Omni EEG 核心技术</span><span>08</span></div><div class="toc"><span>07　OmniEEG-Bench 评测</span><span>09</span></div><div class="toc"><span>08　Omni Data 脑机接口数据中心</span><span>10</span></div><div class="toc"><span>09　原创神经解码研究</span><span>11</span></div><div class="toc"><span>10　多模态脑机接口训练数据</span><span>12</span></div><div class="toc"><span>11　Omni BCI 开发者社区</span><span>13</span></div><div class="toc"><span>12　OmniEEG Challenge</span><span>14</span></div><div class="toc"><span>13　Omni Intelligence 产品体系</span><span>15</span></div><div class="toc"><span>14　产业合作</span><span>16</span></div><footer>02</footer></section><section class="brand-ai-page ai-v2">
-  <h1>让 AI 读懂大脑</h1>
+.ch07-rank{border-top:1px solid #ccc;margin-top:1.5cqw;padding-top:1.5cqw}.ch07-rank h3{font-size:2.2cqw;color:#555;margin:0 0 1cqw;font-weight:600}.ch07-rank .rank-row{display:flex;align-items:center;gap:2cqw;margin:.8cqw 0}.ch07-rank .rank-row .first{font-size:6cqw;color:#f45119;font-weight:800;line-height:1}.ch07-rank .rank-row .desc{font-size:2cqw;color:#666}.ch07-rank .rank-row .desc b{font-size:2.8cqw;color:#333;font-weight:700}
+.ch07-rank .grid .place{aspect-ratio:4/3;margin:.5cqw 0}.ch07-rank .legend{display:flex;gap:2cqw;margin-top:.8cqw;font-size:1.7cqw;color:#555}.ch07-rank .legend span{display:flex;align-items:center;gap:.5cqw}.ch07-rank .legend .sq{width:1.2cqw;height:1.2cqw;display:inline-block}.ch07-rank .legend .sq.o{background:#f45119}.ch07-rank .legend .sq.g{background:#999}.ch07-rank .legend .sq.d{background:#333}
+/* ====== CH 08: OmniEEG-Bench 雷达 + Challenge ====== */
+.ch08-stats{display:flex;gap:3.5cqw;margin:1.5cqw 0}.ch08-stat{text-align:center}.ch08-stat .big{font-size:6.5cqw;color:#f45119;font-weight:800;line-height:1}.ch08-stat small{font-size:2cqw;color:#666;display:block;margin-top:.5cqw}
+.ch08-radar{margin:1.5cqw auto;width:80%;aspect-ratio:1}.ch08-radar svg{width:100%;height:100%}
+.ch08-foot{margin-top:auto}.ch08-foot .legend{display:flex;gap:1cqw;font-size:1.8cqw;color:#555;align-items:center;margin-bottom:.5cqw}.ch08-foot .legend .sq{width:1.4cqw;height:1.4cqw;background:#f45119;margin-right:.4cqw}
+.ch08-right h3{font-size:2.8cqw;color:#333;margin:0 0 .5cqw;font-weight:700}.ch08-challenge-big{font-size:13cqw;color:#f45119;font-weight:900;line-height:1;margin:1cqw 0}.ch08-challenge-big small{font-size:4cqw;color:#333;margin-left:.5cqw;font-weight:700}.ch08-challenge-desc{font-size:2.4cqw;color:#333;font-weight:600;margin:.5cqw 0 2cqw}
+.ch08-directions h3{font-size:2.2cqw;color:#555;margin:0 0 1cqw;font-weight:600}.ch08-directions .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw}.ch08-directions .dir{font-size:2cqw;color:#333;padding:.6cqw 0}.ch08-directions .dir .n{color:#f45119;margin-right:.6cqw;font-weight:700}
+.ch08-right .deadline{font-size:1.85cqw;color:#666;margin-top:2cqw}
+/* ====== CH 09: 产品体系 + 行业方案 ====== */
+.ch09-tree{margin:1cqw 0}.ch09-level{display:flex;flex-direction:column;gap:.5cqw;margin:.5cqw 0}.ch09-level .row{display:flex;gap:1.5cqw;align-items:stretch}.ch09-box{border:1px solid #ccc;background:#fff;padding:1.2cqw 1.5cqw;font-size:1.9cqw;text-align:center;border-radius:2px;flex:1}.ch09-box small{display:block;font-size:1.5cqw;color:#888;margin-top:.3cqw}.ch09-box.orange{border-color:#f45119;background:#f45119;color:#fff;font-weight:700;font-size:2.2cqw}.ch09-box.orange small{color:#ffe4d4}.ch09-box.ag{border-color:#f45119;background:#fff7f2;color:#f45119;font-weight:700;font-size:2.1cqw;text-align:left}.ch09-line{display:flex;flex-direction:column;align-items:center;color:#f45119;font-size:1.8cqw;font-weight:700;line-height:1;margin:.3cqw 0}
+.ch09-caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin:1cqw 0}.ch09-cap{border:1px solid #ddd;padding:1.2cqw 1cqw;font-size:1.85cqw;background:#fff;border-radius:2px}.ch09-cap .cap-t{font-size:2cqw;font-weight:600;color:#333;margin:0 0 .3cqw}.ch09-cap small{font-size:1.6cqw;color:#888;line-height:1.4}
+.ch09-ag-line{display:flex;flex-direction:column;align-items:center;color:#f45119;font-size:1.8cqw;font-weight:700;margin:.5cqw 0}.ch09-bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;margin-top:.5cqw}.ch09-bottom-row .box{border:1px solid #ccc;background:#fff;padding:1.3cqw;font-size:1.9cqw;border-radius:2px}.ch09-bottom-row .box small{display:block;font-size:1.5cqw;color:#888;margin-top:.4cqw;line-height:1.4}
+.ch09-right .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;margin-top:1.5cqw}.ch09-industry{border-top:1px solid #ccc;padding-top:1.2cqw}.ch09-industry .place{aspect-ratio:4/3;margin-bottom:.8cqw;font-size:1.6cqw}.ch09-industry h3{font-size:2.1cqw;margin:0 0 .5cqw;color:#171717}.ch09-industry p{font-size:1.75cqw;color:#666;margin:0;line-height:1.45}
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="manual.css">
+<main>
+
+<!-- ==================== 封面 ==================== -->
+<section class="cover"><div class="wordmark">Omni Intelligence</div><h1>Omni<br/>Intelligence</h1><p class="tag">打造脑机接口基座大模型</p><div class="ribbon"></div><p>企业品牌画册</p><footer style="justify-content:flex-end">01</footer></section>
+
+<!-- ==================== 目录 ==================== -->
+<section class="toc-v2">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4cqw">
+    <div>
+      <div style="font-size:2.2cqw;letter-spacing:.13em;font-weight:700;color:#333;margin-bottom:1cqw">Omni Intelligence</div>
+      <h1>目录</h1>
+      <p class="toc-sub">Contents</p>
+    </div>
+    <div style="font-size:1.8cqw;color:#888;white-space:nowrap;padding-top:2cqw">02</div>
+  </div>
+  <div class="toc-item"><span class="toc-num">01</span><span class="toc-title">让 AI 读懂大脑</span><span class="toc-page">04</span></div>
+  <div class="toc-item"><span class="toc-num">02</span><span class="toc-title">世界前沿的 BCI × AI 科研团队</span><span class="toc-page">06</span></div>
+  <div class="toc-item"><span class="toc-num">03</span><span class="toc-title">脑机接口的原创科研突破</span><span class="toc-page">08</span></div>
+  <div class="toc-item"><span class="toc-num">04</span><span class="toc-title">打造脑机接口基座大模型</span><span class="toc-page">10</span></div>
+  <div class="toc-item"><span class="toc-num">05</span><span class="toc-title">大规模脑机接口数据资产</span><span class="toc-page">12</span></div>
+  <div class="toc-item"><span class="toc-num">06</span><span class="toc-title">Omni-EEG 基座大模型</span><span class="toc-page">14</span></div>
+  <div class="toc-item"><span class="toc-num">07</span><span class="toc-title">Scaling Law 与领先模型性能</span><span class="toc-page">16</span></div>
+  <div class="toc-item"><span class="toc-num">08</span><span class="toc-title">全球评测标准与竞赛</span><span class="toc-page">18</span></div>
+  <div class="toc-item"><span class="toc-num">09</span><span class="toc-title">产品体系及行业解决方案</span><span class="toc-page">20</span></div>
+</section>
+
+<!-- ==================== CH01 左：Neuralink 对照 ==================== -->
+<section class="page ch01">
+  <header><span class="ch-num">01</span><span class="ch-page">04</span></header>
+  <h1>当「意念控制」<br/>不再需要开颅</h1>
+  <p class="ch-sub">侵入式脑机接口已经验证了意念控制外部设备的可行性。</p>
+  <div class="place" style="aspect-ratio:4/3;margin:1cqw 0">原始 Neuralink 人物照片</div>
+  <div class="cap-box">
+    <h3>侵入式脑机接口</h3>
+    <p>Neuralink：意念控制电动轮椅</p>
+  </div>
+  <div class="q-line">
+    <h3>非侵入式脑机接口<br/><span class="orange">能否实现同等效果?</span></h3>
+  </div>
+  <div class="curve-wrap">
+    <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs><marker id="c01-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#f45119"/></marker></defs>
+      <path d="M80 110 Q150 30 300 60" fill="none" stroke="#f45119" stroke-width="2" marker-end="url(#c01-a)"/>
+      <path d="M520 110 Q450 30 300 60" fill="none" stroke="#f45119" stroke-width="2" marker-end="url(#c01-a)"/>
+      <circle cx="300" cy="60" r="5" fill="#f45119"/>
+    </svg>
+    <span class="curve-label l">训练数据量提升</span>
+    <span class="curve-label r">基座模型迭代</span>
+  </div>
+  <footer><span>04</span></footer>
+</section>
+
+<!-- ==================== CH01 右：AI flow ==================== -->
+<section class="page ai-v2" style="background:#fff!important;padding:5%!important">
+  <header style="display:flex;justify-content:space-between;border:none;padding-bottom:0;margin-bottom:0">
+    <span style="color:#f45119;font-size:2.2cqw;font-weight:700">01</span>
+    <span style="color:#666;font-size:2.2cqw">05</span>
+  </header>
+  <h1>让 AI<br/>读懂大脑</h1>
   <div class="ai-rule"></div>
   <p class="ai-intro">人工智能的信息来源正在不断拓展，<br>而人类大脑每时每刻都在产生的神经信号仍未被充分利用。</p>
   <div class="ai-flow">
-    <span class="ai-col-label ai-col-left">人类信息来源</span><span class="ai-col-label ai-col-right">AI 表征入口</span>
-    <svg class="ai-flow-lines" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ai-v2-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#f45119"/></marker><marker id="ai-v2-gray-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#555"/></marker></defs><path d="M225 106H380" fill="none" stroke="#f45119" stroke-width="1.8" marker-end="url(#ai-v2-arrow)"/><path d="M225 226H244Q255 226 255 241V270Q255 286 270 286" fill="none" stroke="#555" stroke-width="1.2"/><path d="M225 294H270" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#ai-v2-gray-arrow)"/><path d="M225 362H244Q255 362 255 347V326Q255 310 270 310" fill="none" stroke="#555" stroke-width="1.2"/><path d="M355 294H380" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#ai-v2-gray-arrow)"/><path d="M650 226H660Q670 226 670 240V350Q670 362 660 362H650" fill="none" stroke="#222" stroke-width="1.5"/><text x="675" y="304" fill="#171717" font-size="32" font-family="Arial" font-weight="700">AI</text></svg>
-    <div class="ai-pill ai-data"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c-5-2-10 1-10 6-5 1-6 7-2 10-2 5 1 9 6 9 2 4 9 4 11 0 5 0 8-4 6-9 4-3 3-9-2-10 0-5-5-8-9-6Zm0 0v27M8 13c4 0 5 3 6 6m-7 2c5-2 7 0 8 4m11-12c-4 0-5 3-6 6m7 2c-5-2-7 0-8 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span><b>大脑数据</b><small>7×24 小时持续产生</small></span></div>
+    <span class="ai-col-label ai-col-left">人类信息来源</span>
+    <span class="ai-col-label ai-col-right">AI 表征入口</span>
+    <svg class="ai-flow-lines" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#f45119"/></marker>
+      <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#555"/></marker></defs>
+      <path d="M225 106H380" fill="none" stroke="#f45119" stroke-width="1.8" marker-end="url(#a1)"/>
+      <path d="M225 226H244Q255 226 255 241V270Q255 286 270 286" fill="none" stroke="#555" stroke-width="1.2"/>
+      <path d="M225 294H270" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#a2)"/>
+      <path d="M225 362H244Q255 362 255 347V326Q255 310 270 310" fill="none" stroke="#555" stroke-width="1.2"/>
+      <path d="M355 294H380" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#a2)"/>
+    </svg>
+    <div class="ai-pill ai-data">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c-5-2-10 1-10 6-5 1-6 7-2 10-2 5 1 9 6 9 2 4 9 4 11 0 5 0 8-4 6-9 4-3 3-9-2-10 0-5-5-8-9-6Zm0 0v27M8 13c4 0 5 3 6 6m-7 2c5-2 7 0 8 4m11-12c-4 0-5 3-6 6m7 2c-5-2-7 0-8 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span><b>大脑数据</b><small>7×24 小时持续产生</small></span>
+    </div>
     <span class="ai-undeveloped">尚未充分开发</span>
-    <div class="ai-pill ai-token ai-brain-token"><span>Brain Tokenizer</span><small>数十万小时</small></div>
-    <div class="ai-pill ai-source ai-action"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="19" cy="5" r="2.5"/><path d="M17 11l-5 6 5 4 4-6-4-4Zm0 10-7 8m7-8 8 6m-12-11-7 3m15-4 6-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>动作 / 行为</b></div>
-    <div class="ai-pill ai-source ai-vision"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="28" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="23" cy="12" r="2"/><path d="m5 25 9-10 6 6 4-4 6 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b>图像 / 视频</b></div>
-    <div class="ai-pill ai-source ai-text"><span class="ai-symbol">T</span><b>文本</b></div>
+    <div class="ai-pill ai-token ai-brain-token" style="border-radius:12px;background:#f45119;color:#fff">
+      <span style="display:flex;flex-direction:column"><b>Brain Tokenizer</b><small style="color:#ffe4d4">数十万小时</small></span>
+    </div>
+    <div class="ai-pill ai-source ai-action">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="19" cy="5" r="2.5"/><path d="M17 11l-5 6 5 4 4-6-4-4Zm0 10-7 8m7-8 8 6m-12-11-7 3m15-4 6-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>动作 / 行为</b>
+    </div>
+    <div class="ai-pill ai-source ai-vision">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="28" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="23" cy="12" r="2"/><path d="m5 25 9-10 6 6 4-4 6 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b>图像 / 视频</b>
+    </div>
+    <div class="ai-pill ai-source ai-text">
+      <span style="font-size:3cqw;font-weight:700;color:#f45119">T</span><b>文本</b>
+    </div>
     <div class="ai-used">已广泛<br>用于训练</div>
     <div class="ai-pill ai-token ai-action-token"><b>Action Tokenizer</b><small>数百万小时</small></div>
     <div class="ai-pill ai-token ai-vision-token"><b>Vision Tokenizer</b><small>~10⁸ 张图片</small></div>
     <div class="ai-pill ai-token ai-text-token"><b>Text Tokenizer</b><small>~10¹² tokens</small></div>
   </div>
   <p class="ai-statement">全域智能正在通过 <strong>Brain Tokenizer，</strong><br>建立神经信号进入 AI 系统的表征入口。</p>
-  <footer><span>03</span></footer>
-</section><section class="brand v2"><h1>从 NCC Lab 到全域智能</h1><p class="intro">从神经计算研究走向脑机接口基座大模型。</p><div class="blocks"><div class="block"><h2>2019</h2><p>神经计算与控制实验室（NCC Lab）成立。</p></div><div class="block"><h2>2024–2025</h2><p>ChineseEEG、ChineseEEG-2、EmoEEG-MC、DyEmo 等数据研究；ATM 视觉神经解码研究发表于 NeurIPS 2024。</p></div><div class="block"><h2>2026.02</h2><p>全域智能成立。</p></div><div class="block"><h2>2026.09</h2><p>脑机接口数据集获知识产权登记。</p></div><div class="block"><h2>2026</h2><p>推进 Omni EEG 基座模型、OmniEEG-Bench 评测体系及规模化脑机接口数据生产；举办首届 OmniEEG Challenge。</p></div></div><footer>04</footer></section><section class="brand v1"><h1>打造脑机接口基座大模型</h1><p class="intro">从垂直任务模型走向通用意图基座。</p><svg class="diagram" viewBox="0 0 700 204" width="100%" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff0e7" height="48" rx="3" width="700.0" x="0.0" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="350.0" y="30">垂直任务模型</text><path d="M350 49v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#f45119" height="48" rx="3" width="700.0" x="0.0" y="68"></rect><text fill="white" font-size="18" text-anchor="middle" x="350.0" y="98">通用神经表征</text><path d="M350 117v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="0.0" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="112.66666666666667" y="166">状态理解</text><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="237.33333333333334" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="350.0" y="166">意图解码</text><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="474.6666666666667" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="587.3333333333334" y="166">交互反馈</text></svg><div class="blocks"><div class="block"><h2>人工智能的演进</h2><p>从机器学习、深度学习走向大规模预训练与智能体，通用表征成为多任务开发的重要基础。</p></div><div class="block"><h2>脑机接口的现状</h2><p>睡眠、情绪、医疗诊断、运动康复等任务通常需要专门的数据与模型。</p></div><div class="block"><h2>基座模型路径</h2><p>通过大规模预训练学习可迁移的神经表征，降低不同任务重复开发的成本。</p></div><div class="block"><h2>BrainGPT 时刻</h2><p>推动脑机接口从垂直场景专用模型走向通用基座大模型，为人类与智能体直接交互提供技术基础。</p></div></div><footer>05</footer></section><section class="brand v1 model-ranking" style="--model-compact:1"><h1>Omni EEG 基座大模型</h1><p class="intro">让 AI 理解大脑信号。</p><div class="stats"><div class="stat"><b>1B</b><span>现有模型参数</span></div><div class="stat"><b>5B</b><span>研发中</span></div></div><div class="stats" style="margin:1cqw 0 2cqw"><div class="stat"><b>No.1</b><span>OmniEEG-Bench 综合排名</span></div><div class="stat"><b>No.1</b><span>Meta NeuralBench 综合排名（36项任务）</span></div></div><p style="font-size:1.7cqw;color:#666;margin-bottom:2cqw">双榜排名依据公司内部对比评测，非第三方认证。</p><svg class="diagram" viewBox="0 0 700 204" width="100%" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff0e7" height="48" rx="3" width="344.0" x="0.0" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="172.0" y="30">EEG</text><rect fill="#fff0e7" height="48" rx="3" width="344.0" x="356.0" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="528.0" y="30">交互上下文</text><path d="M350 49v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#f45119" height="48" rx="3" width="700.0" x="0.0" y="68"></rect><text fill="white" font-size="18" text-anchor="middle" x="350.0" y="98">Brain Tokenizer · Omni-EEG</text><path d="M350 117v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="0.0" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="112.66666666666667" y="166">持续状态</text><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="237.33333333333334" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="350.0" y="166">关键事件</text><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="474.6666666666667" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="587.3333333333334" y="166">神经表征</text></svg><div class="blocks"><div class="block"><h2>Brain Tokenizer</h2><p>将连续神经信号转化为可供人工智能模型使用的神经表征。</p></div><div class="block"><h2>多模态神经表征</h2><p>以 EEG 为核心，结合视频、音频、文本与行为上下文；fMRI 属于更广泛的神经模型研究方向。</p></div><div class="block"><h2>通用解码</h2><p>面向跨任务、跨场景、跨个体的神经信号解码与适配。</p></div><div class="block"><h2>状态与事件</h2><p>注意力、疲劳、情绪、认知负荷，以及偏好、错误感知与行为意图等研究任务。</p></div></div><p class="note">具体任务与输入模态支持范围以模型版本及验证结果为准。</p><footer>06</footer></section><section class="brand v1"><h1>一个模型，多种解码能力</h1><p class="intro">跨任务 · 跨场景 · 跨个体</p><div class="lineflow"><div class="flowline"><div>EEG 神经信号</div><span>→</span><div>通用神经表征</div><span>→</span><div>持续状态</div></div><div class="flowline"><div>视频 / 音频 / Ego / EMG / IMU</div><span>→</span><div>多模态上下文建模</div><span>→</span><div>关键事件</div></div><div class="flowline"><div>语言 / 行为 / 任务状态</div><span>→</span><div>个体与在线适配</div><span>→</span><div>状态、反馈及意图</div></div></div><div class="blocks"><div class="block"><h2>持续状态</h2><p>注意、疲劳、情绪、认知负荷。</p></div><div class="block"><h2>关键事件</h2><p>偏好、错误感知、意图。</p></div><div class="block"><h2>跨任务</h2><p>复用通用神经表征，支持不同下游解码任务。</p></div><div class="block"><h2>跨场景</h2><p>结合内容、环境及交互上下文理解神经信号。</p></div><div class="block"><h2>跨个体</h2><p>通过 Rest-Tuning 与 NeuroOnline 适应不同用户及持续变化。</p></div></div><footer>07</footer></section><section class="brand v1"><h1>Omni EEG 核心技术</h1><p class="intro">从模型架构到真实场景适配。</p><svg class="diagram" viewBox="0 0 700 204" width="100%" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="0.0" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="112.66666666666667" y="30">模型架构</text><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="237.33333333333334" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="350.0" y="30">预训练</text><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="474.6666666666667" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="587.3333333333334" y="30">后训练</text><path d="M350 49v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#f45119" height="48" rx="3" width="700.0" x="0.0" y="68"></rect><text fill="white" font-size="18" text-anchor="middle" x="350.0" y="98">通用神经表征</text><path d="M350 117v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="0.0" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="112.66666666666667" y="166">个体适配</text><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="237.33333333333334" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="350.0" y="166">在线适配</text><rect fill="#fff0e7" height="48" rx="3" width="225.33333333333334" x="474.6666666666667" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="587.3333333333334" y="166">数据分析</text></svg><div class="blocks"><div class="block"><h2>三轴注意力机制</h2><p>分别建模脑电空间、局部时间和长程时间结构。</p></div><div class="block"><h2>大脑几何基函数位置编码</h2><p>利用电极空间位置建立神经信号的几何表征。</p></div><div class="block"><h2>全频带表征与预训练</h2><p>通过频率均衡表征及掩码预训练学习神经信号特征。</p></div><div class="block"><h2>多模态表征对齐</h2><p>结合交互上下文建立神经信号与其他模态的联系。</p></div><div class="block"><h2>Rest-Tuning</h2><p>利用静息态 EEG 实现个体化适配。</p></div><div class="block"><h2>NeuroOnline</h2><p>面向真实佩戴过程中的脑电时序漂移进行在线适配。</p></div><div class="block"><h2>EEGRecipe</h2><p>基于 Agent 的自动化脑电清洗与分析流程，支持工具约束、确定性校验及过程追溯。</p></div></div><footer>08</footer></section><section class="brand v1 bench-page"><h1>OmniEEG-Bench 评测</h1><p class="intro">自主研发的脑电基座模型统一评测基准。</p><div class="stats" style="grid-template-columns:repeat(4,1fr);gap:1cqw;margin-bottom:2cqw"><div class="stat"><b>6</b><span>大任务类别</span></div><div class="stat"><b>58</b><span>项解码任务</span></div><div class="stat"><b>4</b><span>种评测设置</span></div><div class="stat"><b>10</b><span>个既有 EEG 模型</span></div></div><svg aria-label="OmniEEG-Bench 六大类别及外环任务分组" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img" style="display:block;width:100%;height:auto;max-height:91cqw;margin:0 auto 2cqw;flex-shrink:0" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg"><circle cx="350" cy="350" fill="none" r="337" stroke="#e4b49d" stroke-width="1.5"></circle><path d="M246.50,170.73 A207,207 0 0 1 453.50,170.73 L391.00,278.99 A82,82 0 0 0 309.00,278.99 Z" fill="#f7b99c" stroke="white" stroke-width="2"></path><text fill="#552a1c" font-size="15" font-weight="700" text-anchor="middle" x="350.0" y="196.0">VI.<tspan dy="19" x="350.0">交互与控制</tspan></text><path d="M185.00,64.21 A330,330 0 0 1 292.70,25.01 L314.05,146.14 A207,207 0 0 0 246.50,170.73 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(258.3386015887208,83.16237762937655)"><path d="M-9 0a9 9 0 1 1 5 8m-5-8v-6m0 6h6"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="258.3386015887208" y="104.16237762937655">闭环辅助<tspan dy="15" x="258.3386015887208">控制</tspan></text><path d="M292.70,25.01 A330,330 0 0 1 407.30,25.01 L385.95,146.14 A207,207 0 0 0 314.05,146.14 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(350.0,67.0)"><path d="M0 -10a3 3 0 1 0 0 .1M-2 -4l-5 8 7 2 4 7m-4-7 5-8 5 4m-10 4-7 8"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="350.0" y="88.0">运动想象<tspan dy="15" x="350.0">控制</tspan></text><path d="M407.30,25.01 A330,330 0 0 1 515.00,64.21 L453.50,170.73 A207,207 0 0 0 385.95,146.14 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(441.66139841127927,83.16237762937658)"><path d="M-12 0Q0 -14 12 0Q0 14 -12 0Z M0 -4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="441.66139841127927" y="104.16237762937658">SSVEP<tspan dy="15" x="441.66139841127927">控制</tspan></text><path d="M453.50,170.73 A207,207 0 0 1 544.52,420.80 L427.05,378.05 A82,82 0 0 0 391.00,278.99 Z" fill="#f9d0a7" stroke="white" stroke-width="2"></path><text fill="#552a1c" font-size="15" font-weight="700" text-anchor="middle" x="486.2554300139567" y="291.407079217778">V.<tspan dy="19" x="486.2554300139567">自然刺激解码</tspan></text><path d="M515.00,64.21 A330,330 0 0 1 602.79,137.88 L508.57,216.94 A207,207 0 0 0 453.50,170.73 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(522.2670793959926,129.70008924411388)"><path d="M0 0L-9 -8M0 0L9 -8M0 0V10M-9 -8a3 3 0 1 0 0 .1M9 -8a3 3 0 1 0 0 .1M0 10a3 3 0 1 0 0 .1"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="522.2670793959926" y="150.70008924411388">多模态<tspan dy="15" x="522.2670793959926">解码</tspan></text><path d="M602.79,137.88 A330,330 0 0 1 660.10,237.13 L544.52,279.20 A207,207 0 0 0 508.57,216.94 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(582.0948082142296,201.00000000000003)"><path d="M-12 0Q0 -14 12 0Q0 14 -12 0Z M0 -4a4 4 0 1 0 0 8a4 4 0 1 0 0 -8"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="582.0948082142296" y="222.00000000000003">视觉<tspan dy="15" x="582.0948082142296">解码</tspan></text><path d="M660.10,237.13 A330,330 0 0 1 680.00,350.00 L557.00,350.00 A207,207 0 0 0 544.52,279.20 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(613.9284778072717,288.4622883852627)"><path d="M-11 -7Q0 -15 11 -7V5Q0 12 -5 6L-11 10Z M-6 0h1m5 0h1m5 0h1"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="613.9284778072717" y="309.4622883852627">语音<tspan dy="15" x="613.9284778072717">解码</tspan></text><path d="M680.00,350.00 A330,330 0 0 1 660.10,462.87 L544.52,420.80 A207,207 0 0 0 557.00,350.00 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(613.9284778072717,381.5377116147373)"><path d="M0 -7Q-6 -11 -12 -7V8Q-6 4 0 8Q6 4 12 8V-7Q6 -11 0 -7V8"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="613.9284778072717" y="402.5377116147373">阅读<tspan dy="15" x="613.9284778072717">解码</tspan></text><path d="M544.52,420.80 A207,207 0 0 1 385.95,553.86 L364.24,430.75 A82,82 0 0 0 427.05,378.05 Z" fill="#f7c7b4" stroke="white" stroke-width="2"></path><text fill="#552a1c" font-size="15" font-weight="700" text-anchor="middle" x="443.2042034045482" y="452.0764442522518">IV.<tspan dy="19" x="443.2042034045482">认知与情绪</tspan></text><path d="M660.10,462.87 A330,330 0 0 1 602.79,562.12 L508.57,483.06 A207,207 0 0 0 544.52,420.80 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(582.0948082142296,469.0)"><path d="M0 -11a11 11 0 1 0 0 22a11 11 0 1 0 0 -22M-4 -3h1m6 0h1M-5 3q5 7 10 0"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="582.0948082142296" y="490.0">情绪<tspan dy="15" x="582.0948082142296">识别</tspan></text><path d="M602.79,562.12 A330,330 0 0 1 515.00,635.79 L453.50,529.27 A207,207 0 0 0 508.57,483.06 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(522.2670793959926,540.2999107558861)"><path d="M-11 7a11 11 0 0 1 22 0M0 5l6 -8M-8 2l2 1m6-8v2"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="522.2670793959926" y="561.2999107558861">认知负荷<tspan dy="15" x="522.2670793959926">评估</tspan></text><path d="M515.00,635.79 A330,330 0 0 1 407.30,674.99 L385.95,553.86 A207,207 0 0 0 453.50,529.27 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(441.66139841127927,586.8376223706234)"><path d="M-9 5h18l-3-5v-4a6 6 0 0 0-12 0v4Z M-3 8q3 4 6 0"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="441.66139841127927" y="607.8376223706234">注意力／<tspan dy="15" x="441.66139841127927">警觉性检测</tspan></text><path d="M385.95,553.86 A207,207 0 0 1 191.43,483.06 L287.18,402.71 A82,82 0 0 0 364.24,430.75 Z" fill="#f4d9c7" stroke="white" stroke-width="2"></path><text fill="#552a1c" font-size="15" font-weight="700" text-anchor="middle" x="300.407079217778" y="477.2554300139567">III.<tspan dy="19" x="300.407079217778">意识与状态</tspan></text><path d="M407.30,674.99 A330,330 0 0 1 292.70,674.99 L314.05,553.86 A207,207 0 0 0 385.95,553.86 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(350.0,603.0)"><path d="M-12 -8h24v16h-24Z M-10 0h5l3-5 4 10 3-5h5"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="350.0" y="624.0">麻醉深度<tspan dy="15" x="350.0">监测</tspan></text><path d="M292.70,674.99 A330,330 0 0 1 185.00,635.79 L246.50,529.27 A207,207 0 0 0 314.05,553.86 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(258.3386015887208,586.8376223706234)"><path d="M5 -10a11 11 0 1 0 6 15Q-4 7 5 -10Z M8 -8h5l-5 5h5"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="258.3386015887208" y="607.8376223706234">睡眠分期<tspan dy="15" x="258.3386015887208">与质量评估</tspan></text><path d="M185.00,635.79 A330,330 0 0 1 97.21,562.12 L191.43,483.06 A207,207 0 0 0 246.50,529.27 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(177.73292060400746,540.2999107558861)"><path d="M-7 11V4Q-15 -8 -3 -11Q10 -14 11 -2L7 3v8M-5 -4l3 4 3-6 3 4"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="177.73292060400746" y="561.2999107558861">意识水平<tspan dy="15" x="177.73292060400746">检测</tspan></text><path d="M191.43,483.06 A207,207 0 0 1 246.50,170.73 L309.00,278.99 A82,82 0 0 0 287.18,402.71 Z" fill="#efb39d" stroke="white" stroke-width="2"></path><text fill="#552a1c" font-size="15" font-weight="700" text-anchor="middle" x="207.20287581322984" y="315.8210142382951">II.<tspan dy="19" x="207.20287581322984">生物识别与疾病</tspan></text><path d="M97.21,562.12 A330,330 0 0 1 39.90,462.87 L155.48,420.80 A207,207 0 0 0 191.43,483.06 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(117.90519178577043,469.0)"><path d="M-8 -8l5 1 3-5 4 5 6 1-2 6 4 5-6 2-3 5-5-4-6 1 1-6-4-4Z"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="117.90519178577043" y="490.0">精神障碍<tspan dy="15" x="117.90519178577043">检测与评估</tspan></text><path d="M39.90,462.87 A330,330 0 0 1 20.00,350.00 L143.00,350.00 A207,207 0 0 0 155.48,420.80 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(86.07152219272825,381.5377116147373)"><path d="M0 -6a6 6 0 1 0 0 12a6 6 0 1 0 0 -12M0 -6v-6M0 6v6M-6 0h-6M6 0h6M-4 -4l-5-5M4 4l5 5M4 -4l5-5M-4 4l-5 5"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="86.07152219272825" y="402.5377116147373">神经退行性<tspan dy="15" x="86.07152219272825">疾病评估</tspan></text><path d="M20.00,350.00 A330,330 0 0 1 39.90,237.13 L155.48,279.20 A207,207 0 0 0 143.00,350.00 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(86.07152219272825,288.46228838526264)"><path d="M-7 11V4Q-15 -8 -3 -11Q10 -14 11 -2L7 3v8M-5 -4l3 4 3-6 3 4"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="86.07152219272825" y="309.46228838526264">神经发育<tspan dy="15" x="86.07152219272825">障碍评估</tspan></text><path d="M39.90,237.13 A330,330 0 0 1 97.21,137.88 L191.43,216.94 A207,207 0 0 0 155.48,279.20 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(117.90519178577046,200.99999999999997)"><path d="M-10 4Q-15 -6 -5 -9Q0 -14 5 -9Q15 -6 10 4L5 8H-5Z M0 -9v17M-7 0h4l2-4 3 7 3-3h3"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="117.90519178577046" y="221.99999999999997">癫痫与异常<tspan dy="15" x="117.90519178577046">检测</tspan></text><path d="M97.21,137.88 A330,330 0 0 1 185.00,64.21 L246.50,170.73 A207,207 0 0 0 191.43,216.94 Z" fill="#fff0e7" stroke="white" stroke-width="2"></path><g fill="none" stroke="#a74722" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="translate(177.73292060400743,129.7000892441139)"><path d="M-10 7Q-14 -12 0 -12Q14 -12 10 7M-6 9Q-10 -8 0 -8Q10 -8 6 9M-2 10Q-6 -4 0 -4Q6 -4 2 10"></path></g><text fill="#38251d" font-size="12.5" text-anchor="middle" x="177.73292060400743" y="150.7000892441139">稳定特征<tspan dy="15" x="177.73292060400743">识别</tspan></text><circle cx="350" cy="350" fill="#f45119" r="78"></circle><text fill="white" font-size="20" font-weight="700" text-anchor="middle" x="350" y="335">I. 信号<tspan dy="25" x="350">可靠性</tspan></text><path d="M315 380h12l5-8 7 15 8-20 7 13h31" fill="none" stroke="white" stroke-width="2"></path></svg><p style="font-size:2cqw;line-height:1.5;margin-bottom:1cqw">以统一评测协议覆盖多类神经信号解码任务，支持模型横向比较及持续迭代。评测代码开源。</p><p style="font-size:1.7cqw;color:#666">图示依据内部 BP 重绘；外环为任务分组，不等同于全部58项细分任务。</p><footer>09</footer></section><section class="brand v1"><h1>Omni Data 脑机接口数据中心</h1><p class="intro">以模型训练需求驱动高质量脑机接口数据生产。</p><div class="stats"><div class="stat"><b>100万+ h</b><span>公开来源数据资源</span></div><div class="stat"><b>12万 h</b><span>清洗训练数据</span></div><div class="stat"><b>5000 h/月</b><span>有效自主采集产能</span></div><div class="stat"><b>8万+</b><span>训练数据覆盖被试</span></div></div><svg class="diagram" viewBox="0 0 700 204" width="100%" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff0e7" height="48" rx="3" width="700.0" x="0.0" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="350.0" y="30">模型训练需求</text><path d="M350 49v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#f45119" height="48" rx="3" width="700.0" x="0.0" y="68"></rect><text fill="white" font-size="18" text-anchor="middle" x="350.0" y="98">数据配方 · 规模化采集 · 质量控制</text><path d="M350 117v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#fff0e7" height="48" rx="3" width="700.0" x="0.0" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="350.0" y="166">高质量训练数据集</text></svg><div class="blocks"><div class="block"><h2>数据类型</h2><p>高密度 EEG、便携式 EEG、颅内脑电及多模态交互数据，按研究目标设计采集。</p></div><div class="block"><h2>多模态同步</h2><p>EEG、视频、音频、语音与行为信息同步记录。</p></div><div class="block"><h2>数据配方</h2><p>根据模型能力需求设计采集任务、数据类型及质量标准。</p></div><div class="block"><h2>生产基础设施</h2><p>自建采集中心、自研硬件、采集软件、数据管理及质量控制体系。</p></div></div><footer>10</footer></section><section class="brand v2"><h1>原创神经解码研究</h1><p class="intro">三大科研方向，覆盖神经信号处理、EEG 及 fMRI 基座模型。</p><div class="blocks"><div class="block"><h2>01 神经信号处理</h2><p>EEGdenoiseNet（Journal of Neural Engineering 2021）；Zhang et al.（National Science Review 2026）；Luo et al.（Nature Methods 2025）；Wang et al.（Nature Biomedical Engineering 2026）；CHAMA（NeurIPS 2026）；STEER（ICLR 2026）。</p></div><div class="block"><h2>02 EEG 基座模型、后训练、个体微调及解码应用</h2><p>Neuro-KE、Rest-tuning（NeurIPS 2026）；BSR（ICML 2026）；Omni-Sleep（MICCAI 2026）；mJPT（NeurIPS 2025）；MindPilot（ICLR 2026）；BrainFLORA（ACM MM 2025，Oral）；RealMind（ICME 2025，Oral）；ATM（NeurIPS 2024）。</p></div><div class="block"><h2>03 fMRI 基座模型、个体化脑图谱</h2><p>BrainWorld（NeurIPS 2026，Oral）；FlatClip（NeurIPS 2026）；Omni-fMRI（ICML 2026）；FlexiBrain（ECCV 2026）；Brain-DiT（MICCAI 2026，Best paper shortlist）；DCA（NeurIPS 2025）。</p></div></div><p class="note">依据团队内部科研成果资料整理，包含实验室及企业团队研究，不等同于全部由企业独立发表。</p><footer>11</footer></section><section class="brand v1"><h1>多模态脑机接口训练数据</h1><p class="intro">从大规模预训练到高质量场景后训练。</p><div class="stats"><div class="stat"><b>100万+ h</b><span>公开来源数据资源</span></div><div class="stat"><b>12万 h</b><span>清洗训练数据</span></div><div class="stat"><b>8万+</b><span>覆盖被试</span></div><div class="stat"><b>28万+</b><span>数据集累计下载（内部统计）</span></div></div><div class="lineflow"><div class="flowline"><div>公开数据 / 临床 / 合作伙伴</div><span>→</span><div>预训练</div><span>→</span><div>通用神经表征</div></div><div class="flowline"><div>自采高质量交互数据</div><span>→</span><div>后训练</div><span>→</span><div>场景理解及泛化</div></div></div><div class="blocks"><div class="block"><h2>预训练数据</h2><p>EEG、fMRI、语言、文本、行为、情绪等多模态数据资源。</p></div><div class="block"><h2>后训练数据</h2><p>围绕真实交互、个体差异、任务反馈与行业需求生产高质量数据。</p></div><div class="block"><h2>代表性数据集</h2><p>ChineseEEG：汉语默读脑电；ChineseEEG-2：汉语听/说脑电；EmoEEG-MC：多情景情绪脑电；DyEmo：众包式情绪轨迹解码。</p></div></div><footer>12</footer></section><section class="brand v1"><h1>Omni BCI 开发者社区</h1><p class="intro">让更多开发者基于通用模型构建脑机接口应用。</p><div class="lineflow"><div class="flowline"><div>Omni EEG</div><span>→</span><div>开发工具 / 设备接入</div><span>→</span><div>开发者</div></div><div class="flowline"><div>下游应用</div><span>→</span><div>真实场景反馈</div><span>→</span><div>模型及数据迭代</div></div></div><div class="blocks"><div class="block"><h2>降低开发门槛</h2><p>通过模型调用、任务示例及设备接入工具减少重复研发。</p></div><div class="block"><h2>扩大下游应用</h2><p>支持开发者探索可穿戴设备、机器人、交互系统及科研应用。</p></div><div class="block"><h2>连接产业链</h2><p>推动模型、硬件、开发者及应用企业协作，形成可复用的技术基础。</p></div><div class="block"><h2>持续迭代</h2><p>以真实应用需求和经授权的数据反馈推动模型、工具及数据体系改进。</p></div></div><footer>13</footer></section><section class="brand v1"><h1>OmniEEG Challenge</h1><p class="intro">面向神经信号解码的开放挑战赛。</p><div class="blocks"><div class="block"><h2>赛事组织</h2><p>深圳河套学院主办，联合南方科技大学、腾讯云开展赛事。</p></div><div class="block"><h2>任务设置</h2><p>主赛道及七个分赛道。</p></div><div class="block"><h2>开放评测</h2><p>以统一任务及评测推动模型研究。</p></div><div class="block"><h2>参赛入口</h2><p>challenge.omni-intel.cn</p></div></div><footer>14</footer></section><section class="brand v2"><h1>Omni Intelligence 产品体系</h1><p class="intro">从底层模型到完整的神经智能基础设施。</p><svg class="diagram" viewBox="0 0 700 204" width="100%" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff0e7" height="48" rx="3" width="344.0" x="0.0" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="172.0" y="30">脑机接口数据基础设施</text><rect fill="#fff0e7" height="48" rx="3" width="344.0" x="356.0" y="0"></rect><text fill="#222" font-size="18" text-anchor="middle" x="528.0" y="30">脑机接口硬件</text><path d="M350 49v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#f45119" height="48" rx="3" width="700.0" x="0.0" y="68"></rect><text fill="white" font-size="18" text-anchor="middle" x="350.0" y="98">Omni-EEG 基座大模型</text><path d="M350 117v15m-5 -5 5 5 5 -5" fill="none" stroke="#f45119" stroke-width="2"></path><rect fill="#fff0e7" height="48" rx="3" width="344.0" x="0.0" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="172.0" y="166">开发者平台</text><rect fill="#fff0e7" height="48" rx="3" width="344.0" x="356.0" y="136"></rect><text fill="#222" font-size="18" text-anchor="middle" x="528.0" y="166">行业技术服务</text></svg><div class="blocks"><div class="block"><h2>01 / Omni-EEG 基座大模型</h2><p>模型 API 服务、模型私有化部署、模型预训练及微调。</p></div><div class="block"><h2>02 / 脑机接口数据基础设施</h2><p>脑机接口数据采集与管理平台、高质量脑机接口数据生产、多模态数据定制采集、数据清洗、质量控制与标注。</p></div><div class="block"><h2>03 / 脑机接口硬件</h2><p>EEG 采集设备、多模态同步采集设备、柔性神经电极及便携式采集方案。</p></div><div class="block"><h2>04 / Omni BCI 开发者平台</h2><p>模型调用与开发工具、神经信号解码能力、开发者应用支持。</p></div></div><p class="note">具体产品版本、交付范围及商务条件以正式方案为准。</p><footer>15</footer></section><section class="brand v2"><h1>产业合作</h1><p class="intro">面向脑机接口企业、科研院所及产业应用开展战略合作。</p><div class="blocks"><div class="block"><h2>模型服务</h2><p>强脑科技 BrainCo、灵犀云、阶梯医疗 STAIRMED、力之智能。</p></div><div class="block"><h2>科研院所</h2><p>北京智源人工智能研究院、上海人工智能实验室、临港实验室。</p></div><div class="block"><h2>产业落地</h2><p>延锋 Yanfeng、傅利叶 Fourier 等。</p></div><div class="block"><h2>模型服务合作方向</h2><p>脑机接口模型部署、机器人联合数据采集、康复机器人、临床模型研究及智能座舱。</p></div><div class="block"><h2>数据及硬件合作方向</h2><p>侵入式脑机接口数据、高校规模化采集实验室、人工智能研究院联合数据采集、神经调控及中学创新实验室建设。</p></div></div><p class="note">合作机构及方向依据内部 BP；不将合作方向表述为已完成交付，也不推定具体机构与每项案例一一对应。</p><footer>16</footer></section><section class="cover"><div class="wordmark">Omni Intelligence</div><h1>Understand Human<br/>Beyond Words</h1><p class="tag">打造脑机接口基座大模型</p><div class="ribbon"></div><p>官网 · 公众号 · 商务联系方式（待确认）</p><footer style="justify-content:flex-end">17</footer></section></main></body><script>document.body.dataset.book="brand"</script><script src="../page-flip.browser.js"></script><script src="../manual-editor.js"></script></html>
+  <footer><span>05</span></footer>
+</section>
+
+<!-- ==================== CH02 左：刘泉影 ==================== -->
+<section class="page ch02">
+  <header><span class="ch-num">02</span><span class="ch-page">06</span></header>
+  <h1>十年磨一剑，<br/>攻克脑机接口基座大模型</h1>
+  <div class="ch02-portrait">
+    <div class="p-photo">人物肖像</div>
+    <div>
+      <div class="p-name">刘泉影</div>
+      <div class="p-role">BCI × AI 首席科学家</div>
+      <div class="p-years">10+ 年</div>
+      <div class="p-years-sub">跨学科研究经验</div>
+      <div class="p-bio">完整学术履历</div>
+    </div>
+  </div>
+  <div class="grid3 ch02-stat">
+    <div><b>4,000万</b><small>科研经费</small><p>科研项目及经费说明</p></div>
+    <div><b>25+</b><small>发明专利</small><p>顶会及高水平期刊论文明细</p></div>
+    <div><b>60+</b><small>顶会顶刊论文</small></div>
+  </div>
+  <div class="row-sep" style="border-top:1px solid #ddd;margin-top:1.5cqw;padding-top:1.5cqw;font-size:2cqw;color:#333;display:flex;gap:2cqw">
+    <div style="min-width:14cqw;color:#555">学术荣誉</div><div>完整学术荣誉列表（待补充）</div>
+  </div>
+  <div class="row-sep" style="display:flex;gap:2cqw">
+    <div style="min-width:14cqw;color:#555">三大杰出贡献</div><div>01 / 02 / 03 贡献描述（待补充）</div>
+  </div>
+  <footer><span>06</span></footer>
+</section>
+
+<!-- ==================== CH02 右：AI 顶会 ==================== -->
+<section class="page ch02">
+  <header><span class="ch-num">02</span><span class="ch-page">07</span></header>
+  <h1>在 AI 顶会上发表<br/>BCI 论文最多的团队</h1>
+  <p class="ch-sub">团队核心研究，横跨脑机与 AI 领域</p>
+  <div class="ch02-logos">
+    <div class="ch02-logo">
+      <div class="l-box">Nature<br/>BME</div>
+      <div><div class="l-title">神经信号处理</div><div class="l-desc">研究方向描述（待补充）</div></div>
+    </div>
+    <div class="ch02-logo">
+      <div class="l-box">NSR</div>
+      <div><div class="l-title">非侵入全脑溯源</div><div class="l-desc">EEG 基座模型、后训练、个体微调及解码应用</div></div>
+    </div>
+    <div class="ch02-logo">
+      <div class="l-box">NeurIPS</div>
+      <div><div class="l-title">视觉神经解码</div><div class="l-desc">fMRI 基座模型、个体化脑图谱</div></div>
+    </div>
+    <div class="ch02-logo" style="border-bottom:none">
+      <div class="l-box">AI 孪生<br/>脑综述</div>
+      <div><div class="l-title">AI 孪生脑综述</div><div class="l-desc">综述类研究成果（待补充）</div></div>
+    </div>
+  </div>
+  <footer><span>07</span></footer>
+</section>
+
+<!-- ==================== CH03 左：突破脑电视觉解码 ==================== -->
+<section class="page ch03">
+  <header><span class="ch-num">03</span><span class="ch-page">08</span></header>
+  <h1>突破脑电视觉解码</h1>
+  <p class="ch-sub">2024 年，率先通过 EEG 与大模型对齐实现视觉重构。</p>
+  <div style="font-size:2cqw;font-weight:600;color:#333;margin:0 0 .8cqw">视觉重构实验结果</div>
+  <div class="place" style="aspect-ratio:4/3;margin-bottom:.5cqw">原始视觉重构实验矩阵</div>
+  <div style="font-size:1.8cqw;color:#888;margin-bottom:1.5cqw">Seen · 50–1000 ms</div>
+  <div style="font-size:2cqw;font-weight:600;color:#333;margin:0 0 1cqw">不同脑电信号时长下的视觉重构结果。</div>
+  <div style="font-size:2.1cqw;color:#333;margin:1.5cqw 0 1cqw;font-weight:600">从视觉刺激到神经解码</div>
+  <div class="ch03-flow">
+    <div class="box">视觉任务<br><small>图片刺激</small></div>
+    <span class="arrow">→</span>
+    <div class="box orange">神经表征<br><small>从眼睛到大脑</small></div>
+    <span class="arrow">解码→</span>
+    <div class="box">分类<br>检索<br>重构</div>
+  </div>
+  <div style="font-size:1.9cqw;color:#555;margin-top:1.5cqw">研究成果发表于 NeurIPS 2024。</div>
+  <div style="font-size:1.8cqw;color:#666;margin-top:.5cqw">2026 年模型性能：<br>nclab-sustech.github.io/BHA-project-page/</div>
+  <footer><span>08</span></footer>
+</section>
+
+<!-- ==================== CH03 右：迈向 BrainGPT 时刻 ==================== -->
+<section class="page ch03">
+  <header><span class="ch-num">03</span><span class="ch-page">09</span></header>
+  <h1>迈向 BrainGPT 时刻</h1>
+  <p class="ch-sub">依托 AI 技术范式跃迁，推动脑机接口从垂直任务模型走向通用基座大模型。</p>
+  <div style="font-size:2.1cqw;font-weight:600;color:#333;margin:0 0 .5cqw">人工智能的演进</div>
+  <div class="timeline-item"><span class="dot"></span>机器学习时代 — 知识驱动的模型，一个任务，一个模型</div>
+  <div class="timeline-item"><span class="dot"></span>深度学习时代 — 小数据训练的专用模型，难以解决多种任务</div>
+  <div class="timeline-item orange"><span class="dot"></span>大模型时代 — 大规模预训练的通用模型，下游任务突破</div>
+  <div class="timeline-item orange"><span class="dot"></span>智能体时代 — 通用智能体，自主完成任务</div>
+  <div style="font-size:2.1cqw;font-weight:600;color:#333;margin:1.5cqw 0 .8cqw">脑机接口的演进</div>
+  <div class="ch03-evolve">
+    <div class="col">
+      <h3>垂直场景脑机接口</h3>
+      <div class="box-row">
+        <div class="box">医疗诊断 · 运动康复<br>睡眠健康 · 教育培训<br>情绪调节 · 操作辅助</div>
+      </div>
+    </div>
+    <div class="arrow-col">→</div>
+    <div class="col">
+      <h3>通用场景脑机接口</h3>
+      <div class="box-row">
+        <div class="box orange">脑机接口基座大模型<br>人与智能体直接交互</div>
+        <div style="font-size:1.8cqw;color:#666;margin-top:.5cqw">Transformer 架构 · 大规模预训练与 Scaling Law · 多模态</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch03-slogan" style="margin-top:1.5cqw;border-top:1px solid #ddd;padding-top:1.2cqw">
+    <div style="font-size:2.2cqw;color:#555;font-weight:600">全域智能</div>
+    <div class="big">打通人与智能体的最后一层阻隔，</div>
+    <div class="big"><span class="orange">构建人类意图与 AI 的通道。</span></div>
+  </div>
+  <footer><span>09</span></footer>
+</section>
+
+<!-- ==================== CH04 左：基座模型架构 ==================== -->
+<section class="page">
+  <header><span class="ch-num">04</span><span class="ch-page">10</span></header>
+  <h1>打造脑机接口<br/>基座大模型</h1>
+  <p class="ch-sub">从垂直任务模型走向通用意图基座</p>
+  <div class="arch-top">
+    <div class="box">脑信号<small>EEG · MEG · fMRI · sEEG</small></div>
+    <div class="box">场景上下文<small>视频 · 音频 · 文本 · 动作</small></div>
+  </div>
+  <div class="arch-arrow">↓</div>
+  <div class="arch-center">脑机接口基座大模型<small>多模态融合表征 → 神经解码 · 意图 · 状态 · 指令 · 语义</small></div>
+  <div class="arch-arrow">↓</div>
+  <div class="arch-bottom">
+    <div class="box">通用交互场景<small>具身智能 · 智能体 Agent<br>消费电子 / XR · 智能机车</small></div>
+    <div class="box">垂直场景<small>医疗 · 教育 · 睡眠 · 情绪</small></div>
+  </div>
+  <div style="font-size:1.8cqw;color:#666;margin-top:.5cqw;text-align:center">无声无感 · 即想即达 · 实时状态感知</div>
+  <div class="arch-sub">
+    <h3>给 AI 装上一套<br/><span class="orange">「意图解码层」</span></h3>
+    <p>从大脑信号中直接提取 AI 可理解的信息。</p>
+  </div>
+  <footer><span>10</span></footer>
+</section>
+
+<!-- ==================== CH04 右：大规模数据生产 ==================== -->
+<section class="page">
+  <header><span class="ch-num">04</span><span class="ch-page">11</span></header>
+  <h1>大规模<br/>脑机接口数据生产</h1>
+  <p class="ch-sub">依托自研软硬件的数据生产体系</p>
+  <div class="prod-stats">
+    <div><span class="big">5,000<small>小时 / 月</small></span><div class="sub">脑机接口数据月度采集产能</div></div>
+  </div>
+  <div class="place" style="aspect-ratio:16/9;margin:1cqw 0">真实脑机接口数据工厂全景</div>
+  <div class="prod-features">
+    <div>规模化采集</div><div>多模态数据</div><div>标准化生产</div>
+  </div>
+  <div class="prod-hw">
+    <h3>自研数据采集硬件及软件</h3>
+    <div class="grid4">
+      <div class="place">产品实物图<br>神经电极</div>
+      <div class="place">产品实物图<br>便携式采集设备</div>
+      <div class="place">产品实物图<br>多通道脑电设备</div>
+      <div class="place">产品实物图<br>数据采集软件</div>
+    </div>
+  </div>
+  <footer><span>11</span></footer>
+</section>
+
+<!-- ==================== CH05 左：数据资产 ==================== -->
+<section class="page">
+  <header><span class="ch-num">05</span><span class="ch-page">12</span></header>
+  <h1>大规模<br/>脑机接口数据</h1>
+  <p class="ch-sub">以大规模、高质量的数据支撑基座大模型持续迭代。</p>
+  <div class="ch05-stats">
+    <div class="ch05-stat"><div class="big">100万+</div><small>小时公开数据汇集规模</small></div>
+    <div class="ch05-stat"><div class="big">12万</div><small>小时清洗训练数据</small></div>
+    <div class="ch05-stat"><div class="big">8万+</div><small>覆盖被试人数</small></div>
+    <div class="ch05-stat"><div class="big">28万+</div><small>开源数据集累计下载次数</small></div>
+  </div>
+  <div class="ch05-flow">
+    <div class="ch05-col">
+      <h3>预训练数据</h3>
+      <ul>
+        <li>多模态 · 大规模</li>
+        <li>互联网公开数据</li>
+        <li>临床数据</li>
+        <li>合作伙伴数据</li>
+        <li>其他多模态数据</li>
+      </ul>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-desc">学习通用神经表征<br>支撑模型基础能力</div>
+    </div>
+    <div class="ch05-col">
+      <h3>后训练数据</h3>
+      <ul>
+        <li>自主采集 · 高质量</li>
+        <li>多样化人群</li>
+        <li>真实交互场景</li>
+        <li>多模态同步采集</li>
+        <li>标准化数据生产</li>
+      </ul>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-desc">真实场景理解与泛化<br>提升实际应用能力</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:2cqw;margin-top:1.5cqw;align-items:flex-end;border-top:1px solid #ccc;padding-top:1.2cqw">
+    <span class="num-big">5,000</span><span class="num-sub">小时 / 月</span>
+    <div style="margin-left:auto;font-size:2cqw;color:#555">自建脑机接口数据工厂<small style="display:block;font-size:1.7cqw">月度采集产能</small></div>
+  </div>
+  <footer><span>12</span></footer>
+</section>
+
+<!-- ==================== CH05 右：数据真实图片占位 ==================== -->
+<section class="page ch05-right">
+  <header><span class="ch-num">05</span><span class="ch-page">13</span></header>
+  <div class="place big-place">数据采集中心全景</div>
+  <div class="grid">
+    <div class="place">真实数据采集</div>
+    <div class="place" style="grid-column:span 1">设备及采集工位</div>
+  </div>
+  <div class="grid2">
+    <div class="place">脑电采集实景</div>
+    <div class="place">多模态数据采集</div>
+  </div>
+  <div class="big-bot"><div class="place">真实人机交互实验</div></div>
+  <footer><span>13</span></footer>
+</section>
+
+<!-- ==================== CH06 左：Omni EEG 基座 ==================== -->
+<section class="page">
+  <header><span class="ch-num">06</span><span class="ch-page">14</span></header>
+  <h1>Omni EEG<br/>基座大模型</h1>
+  <p class="ch-sub"><span class="orange">跨任务 · 跨场景 · 跨个体</span></p>
+  <div class="ch06-inputs">
+    <div class="box">EEG 神经信号<br><small>核心输入</small></div>
+    <div class="box">内容与环境<br><small>视频 · 音频</small></div>
+    <div class="box">具身与操作<br><small>Ego · EMG · IMU</small></div>
+    <div class="box">交互与任务<br><small>语言 · 行为 · 任务</small></div>
+  </div>
+  <div class="ch06-arrow">↓</div>
+  <div class="ch06-core">
+    <div class="title">Omni EEG</div>
+    <div class="row">通用神经表征 <small style="color:#888;font-size:1.7cqw">一个模型支持多种神经解码任务</small></div>
+    <div class="row" style="border-top:1px solid #e8e8e8;padding-top:.8cqw">多模态上下文理解 <small style="color:#888;font-size:1.7cqw">结合真实场景理解神经信号</small></div>
+    <div class="row" style="border-top:1px solid #e8e8e8;padding-top:.8cqw">个体与在线适配 <small style="color:#888;font-size:1.7cqw">适应不同用户及持续变化的使用环境</small></div>
+  </div>
+  <div class="ch06-out-arrow">↓</div>
+  <div class="ch06-out">
+    <div class="col">
+      <h3>持续状态</h3>
+      <div class="row">注意</div><div class="dot-line"><span class="seg"></span></div>
+      <div class="row">疲劳</div><div class="dot-line"><span class="seg"></span><span class="seg" style="width:2cqw"></span></div>
+      <div class="row">情绪</div><div class="dot-line"><span class="seg"></span></div>
+      <div class="row">认知负荷</div><div class="dot-line"><span class="seg"></span><span class="seg" style="width:2cqw"></span></div>
+    </div>
+    <div class="col">
+      <h3>关键事件</h3>
+      <div class="row">偏好</div><div class="dot-line"><span class="dot"></span><span class="dot"></span></div>
+      <div class="row">错误感知</div><div class="dot-line"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <h3 style="margin-top:1.5cqw">意图</h3>
+      <div class="dot-line"><span class="dot"></span><span class="dot"></span></div>
+    </div>
+  </div>
+  <footer><span>14</span></footer>
+</section>
+
+<!-- ==================== CH06 右：核心能力 ==================== -->
+<section class="page">
+  <header><span class="ch-num">06</span><span class="ch-page">15</span></header>
+  <h1>Omni EEG<br/>核心能力</h1>
+  <p class="ch-sub">从实验室走向真实应用场景</p>
+  <div class="ch06-cap-grid">
+    <div class="ch06-cap">
+      <div class="cap-title">快速个体适配</div>
+      <div class="cap-big">1–3<small>分钟</small></div>
+      <div class="cap-desc">静息脑电完成个体适配<br>降低新用户的校准时间与数据采集成本。</div>
+    </div>
+    <div class="ch06-cap">
+      <div class="cap-title"></div>
+      <div class="cap-big">20%–60%</div>
+      <div class="cap-desc">节约标注数据</div>
+    </div>
+    <div class="ch06-cap">
+      <div class="cap-title">实时在线适配</div>
+      <div class="cap-big">11%–18%</div>
+      <div class="cap-desc">主流基座模型实测性能提升<br>应对疲劳、电极松动及环境干扰等信号变化。</div>
+    </div>
+    <div class="ch06-cap">
+      <div class="cap-title">跨设备泛化</div>
+      <div class="cap-desc" style="margin-top:.8cqw">适配不同电极布局及脑电采集设备，<br>降低更换设备后的模型适配成本。</div>
+    </div>
+    <div class="ch06-cap" style="grid-column:span 2">
+      <div class="cap-title">跨任务解码</div>
+      <div class="cap-desc" style="margin-top:.8cqw">基于统一模型支持多种神经信号解码任务，<br>降低不同场景的重复建模成本。</div>
+    </div>
+  </div>
+  <footer><span>15</span></footer>
+</section>
+
+<!-- ==================== CH07 左：Scaling Law ==================== -->
+<section class="page">
+  <header><span class="ch-num">07</span><span class="ch-page">16</span></header>
+  <h1>脑机接口的<br/>Scaling Law</h1>
+  <p class="ch-sub">脑机接口大模型不是概念，而是可观测的规模效应。</p>
+  <div class="ch07-num-row">
+    <span class="big">2,000</span><span class="arrow">→</span><span class="big">120,000</span>
+    <span class="txt">小时<br><small style="font-size:1.8cqw">模型训练数据规模</small></span>
+  </div>
+  <div class="ch07-compare">
+    <span class="label">性能：</span>
+    <span class="num">44%</span>
+    <span class="arrow">→</span>
+    <span class="num" style="color:#f45119">50%</span>
+    <span class="arrow-green">↑ 27%</span>
+    <span style="font-size:1.9cqw;color:#666;margin-left:.5cqw">部分任务准确率提升</span>
+  </div>
+  <div class="ch07-bars">
+    <h3>fMRI 基座模型</h3>
+    <div class="grid">
+      <div><div class="place">原始科研图表<br>预训练数据量</div><div class="label">NeurIPS 2025</div></div>
+      <div><div class="place">原始科研图表<br>预训练算力</div><div class="label">ICLR · 原图标注审中</div></div>
+    </div>
+  </div>
+  <div class="ch07-bars">
+    <h3>EEG 基座模型</h3>
+    <div class="grid">
+      <div><div class="place">原始科研图表<br>数据规模 × EEG Token 长度</div><div class="label">AAAI · 原图标注审中</div></div>
+      <div><div class="place">原始科研图表<br>模型参数量</div></div>
+    </div>
+  </div>
+  <footer><span>16</span></footer>
+</section>
+
+<!-- ==================== CH07 右：双榜性能第一 ==================== -->
+<section class="page">
+  <header><span class="ch-num">07</span><span class="ch-page">17</span></header>
+  <h1>Omni EEG<br/>双榜性能第一</h1>
+  <p class="ch-sub">在 OmniEEG-Bench 与 Meta NeuralBench 评测中取得领先成绩。</p>
+  <div class="ch07-rank">
+    <h3>OmniEEG-Bench</h3>
+    <div class="rank-row">
+      <span class="first">第一</span>
+      <span class="desc"><b>58</b> 项任务<br>开放评测平台 · 可复现</span>
+    </div>
+    <div class="grid">
+      <div class="place">原始 OmniEEG-Bench 性能对比图<br>完整保留参评模型及综合排名</div>
+    </div>
+    <div style="font-size:1.8cqw;color:#555;margin-top:.5cqw">综合排序越低，模型排名越靠前。</div>
+  </div>
+  <div class="ch07-rank">
+    <h3>Meta NeuralBench</h3>
+    <div class="rank-row">
+      <span class="first">第一</span>
+      <span class="desc"><b>36</b> 项任务<br>数据需自行下载与清洗</span>
+    </div>
+    <div class="grid">
+      <div class="place">原始 NeuralBench 性能对比图<br>完整保留参评模型及综合排名</div>
+    </div>
+    <div class="legend">
+      <span><span class="sq o"></span>Omni EEG</span>
+      <span><span class="sq g"></span>基座模型</span>
+      <span><span class="sq d"></span>E2E 小模型</span>
+    </div>
+  </div>
+  <footer><span>17</span></footer>
+</section>
+
+<!-- ==================== CH08 左：OmniEEG-Bench 雷达图 ==================== -->
+<section class="page">
+  <header><span class="ch-num">08</span><span class="ch-page">18</span></header>
+  <h1>OmniEEG-Bench<br/>定义脑电基座模型评测标准</h1>
+  <p class="ch-sub">从信号可靠性到神经解码与交互控制的完整评测体系。</p>
+  <div class="ch08-stats">
+    <div class="ch08-stat"><div class="big">6</div><small>评测大类</small></div>
+    <div class="ch08-stat"><div class="big">58</div><small>解码任务</small></div>
+    <div class="ch08-stat"><div class="big">4</div><small>评测设置</small></div>
+    <div class="ch08-stat"><div class="big">10</div><small>预存 EEG 模型</small></div>
+  </div>
+  <div class="ch08-radar">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <defs><marker id="radar-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#f45119"/></marker></defs>
+      <!-- 中心圆 -->
+      <circle cx="150" cy="150" r="35" fill="#f45119"/>
+      <circle cx="150" cy="150" r="55" fill="none" stroke="#f45119" stroke-width="1.5"/>
+      <circle cx="150" cy="150" r="80" fill="none" stroke="#f45119" stroke-width="1.2" opacity=".5"/>
+      <circle cx="150" cy="150" r="105" fill="none" stroke="#f45119" stroke-width="1" opacity=".3"/>
+      <!-- 8 方向辐射弧（环形路径） -->
+      <!-- 上方: 多维感知与理解 -->
+      <path d="M150 45 Q165 35 180 45" fill="none" stroke="#f45119" stroke-width="2"/>
+      <!-- 右上: 闭环反馈与优化 -->
+      <path d="M235 75 Q250 80 250 100" fill="none" stroke="#f45119" stroke-width="2"/>
+      <!-- 右: 从信号到应用 -->
+      <path d="M255 150 Q255 170 245 185" fill="none" stroke="#f45119" stroke-width="2"/>
+      <!-- 右下: 闭环反馈控制 -->
+      <path d="M210 235 Q200 250 180 250" fill="none" stroke="#f45119" stroke-width="2"/>
+      <!-- 下: 交互与控制 -->
+      <path d="M150 255 Q135 255 120 245" fill="none" stroke="#f45119" stroke-width="2"/>
+      <!-- 左下: 认知与情绪 -->
+      <path d="M85 235 Q70 220 70 200" fill="none" stroke="#f45119" stroke-width="2"/>
+      <!-- 左: 自然刺激解码 -->
+      <path d="M45 150 Q40 130 50 115" fill="none" stroke="#f45119" stroke-width="2"/>
+      <!-- 左上: 生物识别与疾病 -->
+      <path d="M65 75 Q80 60 100 55" fill="none" stroke="#f45119" stroke-width="2"/>
+      <!-- 中心文字 -->
+      <text x="150" y="147" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">信号</text>
+      <text x="150" y="163" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">可靠性</text>
+      <!-- 8 方向标签 -->
+      <text x="150" y="38" text-anchor="middle" fill="#333" font-size="9">多维感知与理解</text>
+      <text x="270" y="95" text-anchor="start" fill="#333" font-size="9">闭环反馈与优化</text>
+      <text x="270" y="165" text-anchor="start" fill="#f45119" font-size="9" font-weight="600">从信号到应用</text>
+      <text x="245" y="265" text-anchor="middle" fill="#333" font-size="9">交互与控制</text>
+      <text x="150" y="272" text-anchor="middle" fill="#333" font-size="9">认知与情绪</text>
+      <text x="55" y="220" text-anchor="end" fill="#333" font-size="9">自然刺激解码</text>
+      <text x="30" y="120" text-anchor="end" fill="#f45119" font-size="9" font-weight="600">从应用反馈信号</text>
+      <text x="55" y="70" text-anchor="end" fill="#333" font-size="9">生物识别与疾病</text>
+      <!-- 顶部小箭头循环 -->
+      <path d="M120 25 Q150 10 180 25" fill="none" stroke="#f45119" stroke-width="1.5" marker-end="url(#radar-a)"/>
+    </svg>
+  </div>
+  <div class="ch08-foot">
+    <div class="legend"><span class="sq"></span>开放评测体系 — GitHub 开源代码仓库</div>
+  </div>
+  <footer><span>18</span></footer>
+</section>
+
+<!-- ==================== CH08 右：OmniEEG Challenge ==================== -->
+<section class="page ch08-right">
+  <header><span class="ch-num">08</span><span class="ch-page">19</span></header>
+  <h1>OmniEEG Challenge<br/>全球脑机接口竞赛</h1>
+  <p class="ch-sub">首届非侵入式脑机接口 EEG 基础模型算法竞赛</p>
+  <h3>OmniEEG Challenge 2026</h3>
+  <div class="ch08-challenge-big">370+<small>支参赛队伍已集结</small></div>
+  <div class="ch08-directions">
+    <h3>竞赛方向</h3>
+    <div class="grid2">
+      <div class="dir"><span class="n">01</span>信号可靠性</div>
+      <div class="dir"><span class="n">02</span>疾病诊断</div>
+      <div class="dir"><span class="n">03</span>睡眠分期</div>
+      <div class="dir"><span class="n">04</span>认知与情绪识别</div>
+      <div class="dir"><span class="n">05</span>自然刺激解码</div>
+      <div class="dir"><span class="n">06</span>运动想象</div>
+      <div class="dir"><span class="n">07</span>SSVEP</div>
+    </div>
+  </div>
+  <div class="deadline">2026 年 10 月 31 日报名截止</div>
+  <footer><span>19</span></footer>
+</section>
+
+<!-- ==================== CH09 左：产品体系树 ==================== -->
+<section class="page">
+  <header><span class="ch-num">09</span><span class="ch-page">20</span></header>
+  <h1>全域智能<br/>产品体系</h1>
+  <p class="ch-sub">以脑机接口基座大模型为核心</p>
+  <div class="ch09-tree">
+    <div class="ch09-level">
+      <div class="row">
+        <div class="ch09-box">脑机接口数据生产<small>数据采集集群 · 数据平台<br>定制采集 · 质控及数据交付</small></div>
+        <div class="ch09-box">数据采集及交互硬件<small>8 / 16 / 32 通道脑电设备<br>肌电手套 · 便携式脑电设备</small></div>
+      </div>
+      <div class="ch09-line">↓ 数据供给 / ↓ 信号输入</div>
+      <div class="ch09-box orange" style="font-size:2.4cqw;padding:2cqw 2cqw">Omni-EEG 基座大模型<small style="color:#ffe4d4">脑机接口基座大模型 · 按需调用脑信号解码能力</small></div>
+      <div style="display:flex;gap:1.5cqw;margin-top:1cqw">
+        <div class="ch09-box ag" style="flex:1;text-align:center">模型 API</div>
+        <div class="ch09-box ag" style="flex:1;text-align:center">开发 SDK</div>
+        <div class="ch09-box ag" style="flex:1;text-align:center">模型部署</div>
+      </div>
+      <div style="text-align:center;color:#f45119;font-size:1.8cqw;margin:.6cqw 0">↓ 按需调用 / ↓ 应用集成 / ↓ 独立运行</div>
+      <div class="ch09-caps">
+        <div class="ch09-cap"><div class="cap-t">状态与认知</div><small>睡眠 · 清醒 · 疲劳<br>注意 · 认知负荷 · 情绪</small></div>
+        <div class="ch09-cap"><div class="cap-t">反馈与偏好</div><small>偏好<br>错误感知</small></div>
+        <div class="ch09-cap"><div class="cap-t">意图与语义</div><small>运动意图 · 视觉解码<br>语言解码</small></div>
+      </div>
+      <div style="text-align:center;color:#f45119;font-size:1.8cqw;margin:.5cqw 0">↓ 模型调用</div>
+      <div class="ch09-box ag" style="padding:2cqw;text-align:center">Omni Agents<small style="display:block;color:#555;margin-top:.6cqw">跨用户 · 跨设备 · 跨场景的开放应用框架<br>多源能力接入 · 场景配置 · 业务对接 · 部署运行</small></div>
+      <div class="ch09-ag-line">↓ 场景配置 / ↓ 业务对接 / ↓ 部署运行</div>
+      <div class="ch09-bottom-row">
+        <div class="box">Omni BCI 开发者平台<small>开发者社区 · 开发支持 · 应用共创</small></div>
+        <div class="box" style="border-color:#f45119;color:#f45119;font-weight:600;display:flex;align-items:center;justify-content:space-between">行业解决方案<small style="color:#555;margin-right:1cqw">企业服务 · 场景应用</small><span style="font-size:2.4cqw">→</span></div>
+      </div>
+    </div>
+  </div>
+  <footer><span>20</span></footer>
+</section>
+
+<!-- ==================== CH09 右：行业解决方案 ==================== -->
+<section class="page ch09-right">
+  <header><span class="ch-num">09</span><span class="ch-page">21</span></header>
+  <h1>行业<br/>解决方案</h1>
+  <p class="ch-sub">将脑机接口大模型应用于真实产业场景</p>
+  <div class="grid">
+    <div class="ch09-industry">
+      <div class="place">真实项目图片</div>
+      <h3>高质量脑机接口数据中心</h3>
+      <p>政府 · 医院 · 科研机构<br>规模化数据采集、治理、标注及质控<br>高质量数据集生产与模型训练</p>
+    </div>
+    <div class="ch09-industry">
+      <div class="place">真实项目图片</div>
+      <h3>脑机接口科研实验室</h3>
+      <p>高校 · 科研院所<br>科研设备、实验范式、实施支持平台<br>脑机接口基座模型及算法研发</p>
+    </div>
+    <div class="ch09-industry">
+      <div class="place">真实项目图片</div>
+      <h3>脑机接口教学实验室</h3>
+      <p>高校 · 教育机构<br>教学设备、实验课程<br>脑机接口应用开发及实践教学</p>
+    </div>
+    <div class="ch09-industry">
+      <div class="place">真实项目图片</div>
+      <h3>医疗联合研发</h3>
+      <p>医院 · 医疗科技企业<br>疾病研究、健康监测<br>神经解码及辅助康复</p>
+    </div>
+    <div class="ch09-industry" style="grid-column:span 2">
+      <div class="place">真实项目图片</div>
+      <h3>智能硬件及机器人</h3>
+      <p>消费电子 · 具身智能企业<br>可穿戴设备、智能家居、机器人<br>实时状态感知与意图解码</p>
+    </div>
+  </div>
+  <footer><span>21</span></footer>
+</section>
+
+</main>
+<script src="../page-flip.browser.js"></script>
+<script src="../manual-editor.js"></script>
+</body>
+</html>
