@@ -51,11 +51,9 @@
     return match ? `${match[1]}/${location.pathname.split('/').filter(Boolean)[0]}` : '';
   }
   document.querySelector('#sync-button').addEventListener('click', () => {
-    repoInput.value = sessionStorage.getItem('omni-repo') || inferredRepo() || 'ArisLiWind/Omni-Intelligence-What-are-EEG-foundation-models-';
-    dirInput.value = sessionStorage.getItem('omni-dir') ?? '';
-    tokenInput.value = sessionStorage.getItem('omni-token') || '';
-    message.textContent = '';
-    dialog.showModal();
+    // 强制触发一次 manual-editor 的保存 → 消息回传后 state 会显示"已自动保存"
+    frame.contentWindow?.postMessage({ type: 'omni-manual-force-save' }, '*');
+    state.textContent = '已保存';
   });
   document.querySelector('#download-button').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(localEdits(), null, 2)], { type: 'application/json' });
