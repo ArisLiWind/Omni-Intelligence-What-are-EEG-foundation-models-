@@ -1,7 +1,7 @@
 (() => {
   const book = document.body.dataset.book;
   const KEY = 'omni-product-edits-v1';
-  const title = { brand: '企业品牌画册', model: 'Omni EEG 模型手册', data: 'Omni Data 数据手册', hardware: 'Omni 硬件与采集介绍' }[book];
+  const title = { brand: '企业品牌画册', model: 'Omni EEG 模型手册', data: 'Omni Data 数据手册', hardware: '全域智能硬件产品手册' }[book];
   let edits;
   try { edits = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { edits = {}; }
   const embedded = new URLSearchParams(location.search).has('embed');
@@ -20,13 +20,17 @@
   const sourcePageCount = pages.length;
   const useFacingBlanks = window.innerWidth > 760;
   // 先决定要不要封底（基于原始页数，不受 tocBlank 插入影响）
-  const needBackCover = useFacingBlanks && sourcePageCount % 2 === 0;
+  const sourceHasBackCover = book === 'hardware';
+  const needBackCover = useFacingBlanks && sourcePageCount % 2 === 0 && !sourceHasBackCover;
   if (useFacingBlanks) {
-    const tocBlank = document.createElement('section');
-    tocBlank.className = 'blank-toc-page';
-    main.insertBefore(tocBlank, pages[1]);
-    pages.splice(1, 0, tocBlank);
+    if (!sourceHasBackCover) {
+      const tocBlank = document.createElement('section');
+      tocBlank.className = 'blank-toc-page';
+      main.insertBefore(tocBlank, pages[1]);
+      pages.splice(1, 0, tocBlank);
+    }
     pages[0].setAttribute('data-density', 'hard');
+    if (sourceHasBackCover) pages[pages.length - 1].setAttribute('data-density', 'hard');
   }
   let backCover;
   if (needBackCover) {
@@ -43,7 +47,10 @@
     el.dataset.edit = key;
     el.contentEditable = 'true';
     el.spellcheck = false;
-    if (Object.prototype.hasOwnProperty.call(edits, key)) el.textContent = edits[key];
+    if (Object.prototype.hasOwnProperty.call(edits, key)) {
+      el.textContent = edits[key];
+      if (el.classList.contains('pdf-line')) el.classList.add('is-edited');
+    }
   });
   const svgLabels = [...main.querySelectorAll('svg text,svg tspan')].filter(el => {
     if (el.tagName.toLowerCase() === 'tspan') return el.textContent.trim();
@@ -68,7 +75,10 @@
   }
   document.addEventListener('focusout', event => {
     const target = event.target.closest?.('[data-edit]');
-    if (target) save(target.dataset.edit, target.innerText);
+    if (target) {
+      save(target.dataset.edit, target.innerText);
+      if (target.classList.contains('pdf-line')) target.classList.add('is-edited');
+    }
   });
   document.addEventListener('paste', event => {
     if (!event.target.closest?.('[contenteditable="true"]')) return;
@@ -144,8 +154,8 @@
   const updateStatus = () => {
     const current = flip.getCurrentPageIndex();
     backCover?.classList.toggle('is-visible', current === pages.length - 1);
-    const firstPage = useFacingBlanks ? current <= 1 ? 1 : current <= 3 ? 2 : current - 1 : current + 1;
-    const visible = useFacingBlanks && flip.getOrientation() === 'landscape' && current >= 4 && firstPage + 1 <= sourcePageCount ? 2 : 1;
+    const firstPage = sourceHasBackCover ? current + 1 : useFacingBlanks ? current <= 1 ? 1 : current <= 3 ? 2 : current - 1 : current + 1;
+    const visible = sourceHasBackCover ? (useFacingBlanks && flip.getOrientation() === 'landscape' && current > 0 && current + 1 < sourcePageCount ? 2 : 1) : (useFacingBlanks && flip.getOrientation() === 'landscape' && current >= 4 && firstPage + 1 <= sourcePageCount ? 2 : 1);
     const first = backCover && current === pages.length - 1 ? '封底' : String(firstPage).padStart(2, '0');
     const second = visible === 2 ? '–' + String(firstPage + 1).padStart(2, '0') : '';
     status.textContent = `${first}${second} / ${String(sourcePageCount).padStart(2, '0')}`;
@@ -171,7 +181,10 @@
   fetch('../edits.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(remote => {
     document.querySelectorAll('[data-edit]').forEach(el => {
       const key = el.dataset.edit;
-      if (!Object.prototype.hasOwnProperty.call(edits, key) && Object.prototype.hasOwnProperty.call(remote, key)) el.textContent = remote[key];
+      if (!Object.prototype.hasOwnProperty.call(edits, key) && Object.prototype.hasOwnProperty.call(remote, key)) {
+        el.textContent = remote[key];
+        if (el.classList.contains('pdf-line')) el.classList.add('is-edited');
+      }
     });
     document.querySelectorAll('[data-edit-svg]').forEach(label => {
       const key = label.dataset.editSvg;

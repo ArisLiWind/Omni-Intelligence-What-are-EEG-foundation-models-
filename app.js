@@ -3,7 +3,7 @@
     brand: { title: '全域智能企业品牌画册', file: 'brand.html' },
     model: { title: 'Omni EEG 脑机接口基座大模型手册', file: 'model.html' },
     data: { title: 'Omni Data 脑机接口数据手册', file: 'data.html' },
-    hardware: { title: 'Omni 硬件与采集介绍', file: 'hardware.html' }
+    hardware: { title: '全域智能硬件产品手册', file: 'hardware.html' }
   };
   const frame = document.querySelector('#manual-frame');
   const state = document.querySelector('#save-state');

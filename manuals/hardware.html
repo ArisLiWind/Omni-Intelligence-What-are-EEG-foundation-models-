@@ -1,6 +1,377 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Omni 硬件｜脑电设备与多模态采集</title><meta name="description" content="了解 Omni Intelligence 脑电设备、柔性神经电极、多模态同步采集及模型接入方式。"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="manual.css"></head><body data-book="hardware"><main>
-<section class="cover"><h1>Omni 硬件<br>脑电采集与多模态接入</h1><p>产品体系中的信号入口</p><div class="ribbon"></div><p>依据品牌画册与 Omni Data 手册整理</p><footer><span>01</span></footer></section>
-<section><h1>目录</h1><p class="intro">CONTENTS</p><div class="toc"><span>设备与多模态采集</span><span>03</span></div><div class="toc"><span>采集系统与接入</span><span>04</span></div><footer><span>02</span></footer></section>
-<section><h1>设备与多模态采集</h1><p class="intro">以脑电为核心，按需求扩展同步模态。</p><div class="blocks"><div class="block"><h2>脑电设备</h2><p>内部 BP 展示柔性神经电极及 8/16/32 导脑电设备。</p></div><div class="block"><h2>同步上下文</h2><p>四目 ego 摄像、8 道 EEG、语音及 IMU 组合为研发方向；实际同步能力按项目验证。</p></div><div class="block"><h2>高密度采集</h2><p>内部采集示例使用 64 导脑电及摄像设备，记录信号与行为上下文。</p></div></div><p class="note">上述设备及组合不代表均已商品化。文字整理自《Omni Data》原稿第 10 页。</p><footer><span>03</span></footer></section>
-<section><h1>采集系统与接入</h1><p class="intro">围绕目标任务组织设备、记录、质控与数据治理。</p><div class="grid"><div class="block"><h2>采集现场</h2><p>采集任务、设备配置、事件记录及实时信号监测共同组织采集流程。</p></div><div class="block"><h2>多中心接入</h2><p>接收医院、实验室及采集中心的信号文件、设备参数、事件和受试者编码，明确站点权限与传输方式。</p></div><div class="block"><h2>模型接口</h2><p>按约定提交脑电时间序列、采样率、电极位置或通道名称、数据时间窗与目标任务，接入前核对单位、通道顺序与预处理要求。</p></div><div class="block"><h2>项目实施</h2><p>采集工位、实验环境、网络存储、数据平台与质量流程的软硬件范围按项目确定。</p></div></div><p class="note">依据《Omni Data》采集管理与数据中心章节，以及《Omni EEG》模型 API 章节整理。</p><footer><span>04</span></footer></section>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Omni BCI Hardware｜全域智能硬件产品手册</title><meta name="description" content="全域智能完整硬件产品手册：8通道肌电采集手环、OMNI-BCI 便携脑电采集系统、柔性电极与车载脑电头环。"><link rel="stylesheet" href="hardware.css"><link rel="stylesheet" href="manual.css"></head><body data-book="hardware"><main>
+<section class="pdf-page pdf-page-01" aria-label="硬件产品手册第 1 页"><img class="pdf-art" src="hardware-pages/page-01.webp" alt="" draggable="false" loading="eager"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.2698%;top:12.0126%;min-width:35.8874%;min-height:5.8790%;--ink:#ffffff;--font-size:5.7431cqw">硬件产品手册</span>
+<span class="pdf-line" style="left:8.1239%;top:17.9567%;min-width:49.6118%;min-height:1.5319%;--ink:#ffffff;--font-size:1.7776cqw">H A R D W A R E  P R O D U C T  H A N D B O O K</span>
+<span class="pdf-line" style="left:7.8407%;top:63.7144%;min-width:34.2508%;min-height:8.8963%;--ink:#ffffff;--font-size:10.3232cqw">OMNI-</span>
+<span class="pdf-line" style="left:7.8407%;top:70.5496%;min-width:77.7020%;min-height:8.8963%;--ink:#ffffff;--font-size:10.3232cqw">INTELLIGENCE</span>
+<span class="pdf-line" style="left:8.4355%;top:88.1606%;min-width:19.8548%;min-height:4.8992%;--ink:#ffffff;--font-size:4.7859cqw">全域智能</span>
+<span class="pdf-line" style="left:48.1934%;top:89.0887%;min-width:24.0236%;min-height:2.2170%;--ink:#ffffff;--font-size:2.1657cqw">打造脑机接口基座大模型</span>
+<span class="pdf-line" style="left:47.9227%;top:91.5411%;min-width:26.1590%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">Understand Human Beyond Words</span>
+<span class="pdf-line" style="left:8.4191%;top:92.8593%;min-width:21.2532%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">O M N I - I N T E L L I G E N C E</span>
+</div></section>
+<section class="pdf-page pdf-page-02" aria-label="硬件产品手册第 2 页"><img class="pdf-art" src="hardware-pages/page-02.webp" alt="" draggable="false" loading="eager"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.4295%;top:88.1114%;min-width:20.2895%;min-height:4.8992%;--ink:#ffffff;--font-size:4.7859cqw">全域智能</span>
+<span class="pdf-line" style="left:48.1934%;top:89.0399%;min-width:24.2457%;min-height:2.2170%;--ink:#ffffff;--font-size:2.1657cqw">打造脑机接口基座大模型</span>
+<span class="pdf-line" style="left:47.9227%;top:91.5410%;min-width:26.1590%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">Understand Human Beyond Words</span>
+<span class="pdf-line" style="left:8.4191%;top:92.8592%;min-width:21.2532%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">O M N I - I N T E L L I G E N C E</span>
+<span class="pdf-line" style="left:8.5484%;top:9.3443%;min-width:16.1290%;min-height:1.1403%;--ink:#000000;--font-size:1.6129cqw">从神经数据到神经智能</span>
+<span class="pdf-line" style="left:8.9113%;top:10.7515%;min-width:23.6778%;min-height:1.0615%;--ink:#ffffff;--font-size:1.3440cqw">From Neural Data to Neural Intelligence</span>
+<span class="pdf-line" style="left:8.5887%;top:14.1870%;min-width:16.7742%;min-height:2.9647%;--ink:#000000;--font-size:4.1935cqw">公司简介</span>
+<span class="pdf-line" style="left:8.5887%;top:17.7540%;min-width:7.3394%;min-height:1.1465%;--ink:#ffffff;--font-size:1.4516cqw">COMPANY</span>
+<span class="pdf-line" style="left:8.5887%;top:22.2636%;min-width:82.0326%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">深圳全域智能科技有限公司以大脑基座模型为核心，以规模化神经数据采集与解码能力为支撑，帮助下一代 AI 理解人类的价</span>
+<span class="pdf-line" style="left:8.5887%;top:24.1735%;min-width:82.0326%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">值判断、内在状态与个体偏好。公司通过采集和解析脑电等神经信号，将人的注意、意图、情绪、疲劳及反馈转化为 AI 可使</span>
+<span class="pdf-line" style="left:8.5887%;top:26.0834%;min-width:63.9706%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">用的信息，让 AI 在训练阶段学习⼈的判断与偏好，在使⽤过程中持续理解⼈的状态并作出响应。</span>
+<span class="pdf-line" style="left:8.4191%;top:28.5235%;min-width:82.4530%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">公司已清洗超过 12 万小时脑电数据，覆盖 8 万余人，积累千小时级自主采集数据，并完成广东省首例脑机接口领域数据知识</span>
+<span class="pdf-line" style="left:8.4191%;top:30.4335%;min-width:82.5404%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">产权登记。自研 1B 参数通用脑电基座大模型 Omni-EEG，配套统一评测体系 Omni-EEGBench。公司由南方科技大学刘泉影</span>
+<span class="pdf-line" style="left:8.4191%;top:32.3434%;min-width:66.5260%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">教授领衔，2026 年 8 月完成数千万元种⼦+轮融资，招商局创投领投，三七互娱、中⼩担创投跟投。</span>
+<span class="pdf-line" style="left:8.5887%;top:41.9537%;min-width:12.9020%;min-height:1.5202%;--ink:#000000;--font-size:2.1504cqw">四大核⼼能⼒</span>
+<span class="pdf-line" style="left:82.6361%;top:42.4140%;min-width:8.7752%;min-height:0.7006%;--ink:#ffffff;--font-size:0.8871cqw">CORE CAPABILITIES</span>
+<span class="pdf-line" style="left:9.9597%;top:47.7120%;min-width:4.3007%;min-height:1.5202%;--ink:#000000;--font-size:2.1504cqw">数据</span>
+<span class="pdf-line" style="left:54.5968%;top:47.7120%;min-width:4.3007%;min-height:1.5202%;--ink:#000000;--font-size:2.1504cqw">算法</span>
+<span class="pdf-line" style="left:9.9597%;top:62.5352%;min-width:4.3007%;min-height:1.5202%;--ink:#000000;--font-size:2.1504cqw">产品</span>
+<span class="pdf-line" style="left:54.5968%;top:62.5352%;min-width:4.3007%;min-height:1.5202%;--ink:#000000;--font-size:2.1504cqw">生态</span>
+<span class="pdf-line" style="left:8.5887%;top:49.7417%;min-width:35.2062%;min-height:1.1888%;--ink:#ffffff;--font-size:1.5052cqw">12 万小时以上跨设备、跨人群、跨视态数据。中国最</span>
+<span class="pdf-line" style="left:8.5887%;top:51.6215%;min-width:37.6294%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">大、全球领先的多模态脑信号数据平台，亦是行业首个工</span>
+<span class="pdf-line" style="left:8.5887%;top:53.4744%;min-width:16.5570%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">业化脑电数据采集工⼚。</span>
+<span class="pdf-line" style="left:53.2258%;top:49.7417%;min-width:36.3762%;min-height:1.1888%;--ink:#ffffff;--font-size:1.5052cqw">Omni 系列基座模型家族，覆盖 EEG、fMRI、睡眠、视</span>
+<span class="pdf-line" style="left:53.2258%;top:51.5946%;min-width:37.7976%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">觉、语言与情绪。Omni-EEG 面向非侵入式脑机接口，具</span>
+<span class="pdf-line" style="left:53.2258%;top:53.4744%;min-width:37.6294%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">备跨设备、跨人群、跨任务迁移能力。国内率先以脑机大</span>
+<span class="pdf-line" style="left:53.2258%;top:55.3004%;min-width:35.5017%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">模型路线切入，AI 顶会发表 20+ 篇，领先同行 5 倍以</span>
+<span class="pdf-line" style="left:53.2258%;top:57.1802%;min-width:3.0104%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">上。</span>
+<span class="pdf-line" style="left:8.5887%;top:64.5919%;min-width:37.6294%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">覆盖脑电采集硬件、肌电手环、柔性电极等硬件产品，以</span>
+<span class="pdf-line" style="left:8.5887%;top:66.4179%;min-width:35.9581%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">及数据集、模型 API、云平台等软件服务。面向具身智</span>
+<span class="pdf-line" style="left:8.5887%;top:68.2708%;min-width:33.4490%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">能、生成式 AI、⼈机交互与认知评测等⾏业客⼾。</span>
+<span class="pdf-line" style="left:53.2258%;top:64.5650%;min-width:37.8814%;min-height:1.1888%;--ink:#000000;--font-size:1.5052cqw">以 API 平台、开发者生态与合作伙伴网络，构建脑机接口</span>
+<span class="pdf-line" style="left:53.2258%;top:66.4448%;min-width:37.6294%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">时代的操作系统级公司，并举办国内首个非侵入式脑机接</span>
+<span class="pdf-line" style="left:53.2258%;top:68.2977%;min-width:12.0414%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">口基座模型竞赛。</span>
+</div></section>
+<section class="pdf-page pdf-page-03" aria-label="硬件产品手册第 3 页"><img class="pdf-art" src="hardware-pages/page-03.webp" alt="" draggable="false" loading="eager"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.2841%;top:11.4109%;min-width:20.3476%;min-height:5.0208%;--ink:#ffffff;--font-size:4.9047cqw">产品目录</span>
+<span class="pdf-line" style="left:8.4638%;top:29.9955%;min-width:3.4318%;min-height:2.6017%;--ink:#ff5700;--font-size:3.0190cqw">01</span>
+<span class="pdf-line" style="left:18.4977%;top:37.6565%;min-width:21.8973%;min-height:2.6863%;--ink:#ffffff;--font-size:2.6242cqw">便携脑电采集系统</span>
+<span class="pdf-line" style="left:82.8017%;top:38.4932%;min-width:2.5796%;min-height:1.6214%;--ink:#ffffff;--font-size:1.8815cqw">06</span>
+<span class="pdf-line" style="left:8.2841%;top:46.5223%;min-width:4.0417%;min-height:2.6017%;--ink:#ff5700;--font-size:3.0190cqw">03</span>
+<span class="pdf-line" style="left:18.4306%;top:46.2130%;min-width:10.8841%;min-height:2.6863%;--ink:#ffffff;--font-size:2.6242cqw">柔性电极</span>
+<span class="pdf-line" style="left:18.4637%;top:50.1392%;min-width:7.6054%;min-height:1.1993%;--ink:#737373;--font-size:1.1716cqw">柔性电极系列</span>
+<span class="pdf-line" style="left:8.2682%;top:54.6430%;min-width:4.3345%;min-height:2.6017%;--ink:#ff5700;--font-size:3.0190cqw">04</span>
+<span class="pdf-line" style="left:18.4752%;top:29.5187%;min-width:23.4835%;min-height:2.6863%;--ink:#ffffff;--font-size:2.6242cqw">8通道肌电采集手环</span>
+<span class="pdf-line" style="left:18.3613%;top:54.1663%;min-width:16.3907%;min-height:2.6863%;--ink:#ffffff;--font-size:2.6242cqw">车载脑电头环</span>
+<span class="pdf-line" style="left:64.5854%;top:90.4909%;min-width:26.2349%;min-height:1.0856%;--ink:#737373;--font-size:1.2597cqw">HARDWARE PRODUCT HANDBOOK</span>
+<span class="pdf-line" style="left:18.3249%;top:57.0794%;min-width:19.8043%;min-height:1.0096%;--ink:#737373;--font-size:1.1716cqw">IN-VEHICLE EEG HEADBAND</span>
+<span class="pdf-line" style="left:8.3614%;top:16.3634%;min-width:12.6406%;min-height:1.4724%;--ink:#737373;--font-size:1.7086cqw">C O N T E N T S</span>
+<span class="pdf-line" style="left:8.3124%;top:90.4909%;min-width:17.6566%;min-height:1.0856%;--ink:#ffffff;--font-size:1.2597cqw">O M N I - I N T E L L I G E N C E</span>
+<span class="pdf-line" style="left:18.5196%;top:32.2644%;min-width:19.0045%;min-height:1.0096%;--ink:#737373;--font-size:1.1716cqw">8-Channel sEMG Wristband</span>
+<span class="pdf-line" style="left:18.5708%;top:33.7798%;min-width:14.0392%;min-height:1.1993%;--ink:#737373;--font-size:1.1716cqw">可穿戴生物信号传感系列</span>
+<span class="pdf-line" style="left:18.3840%;top:48.9587%;min-width:15.3277%;min-height:1.0096%;--ink:#737373;--font-size:1.1716cqw">FLEXIBLE ELECTRODE</span>
+<span class="pdf-line" style="left:18.6169%;top:41.9175%;min-width:10.1789%;min-height:1.1993%;--ink:#737373;--font-size:1.1716cqw">便携脑电采集系列</span>
+<span class="pdf-line" style="left:18.4507%;top:58.4273%;min-width:7.6054%;min-height:1.1993%;--ink:#737373;--font-size:1.1716cqw">车载脑电系列</span>
+<span class="pdf-line" style="left:8.4638%;top:38.1332%;min-width:4.0477%;min-height:2.6017%;--ink:#ff5700;--font-size:3.0190cqw">02</span>
+<span class="pdf-line" style="left:18.6523%;top:40.4022%;min-width:6.7464%;min-height:1.0096%;--ink:#737373;--font-size:1.1716cqw">OMNI-BCI</span>
+<span class="pdf-line" style="left:82.7046%;top:30.1445%;min-width:2.6774%;min-height:1.6214%;--ink:#ffffff;--font-size:1.8815cqw">04</span>
+<span class="pdf-line" style="left:82.7477%;top:46.6955%;min-width:2.6341%;min-height:1.6214%;--ink:#ffffff;--font-size:1.8815cqw">08</span>
+<span class="pdf-line" style="left:83.2639%;top:55.1907%;min-width:2.1130%;min-height:1.6214%;--ink:#ffffff;--font-size:1.8815cqw">10</span>
+</div></section>
+<section class="pdf-page pdf-page-04" aria-label="硬件产品手册第 4 页"><img class="pdf-art" src="hardware-pages/page-04.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.0204%;top:11.3749%;min-width:45.8941%;min-height:5.2484%;--ink:#000000;--font-size:5.1271cqw">8通道肌电采集手环</span>
+<span class="pdf-line" style="left:8.0204%;top:11.3749%;min-width:45.8941%;min-height:5.2484%;--ink:#ffffff;--font-size:5.1271cqw">8通道肌电采集手环</span>
+<span class="pdf-line" style="left:8.2083%;top:16.5099%;min-width:27.7365%;min-height:1.4724%;--ink:#ffffff;--font-size:1.7086cqw">8-Channel sEMG Wristband</span>
+<span class="pdf-line" style="left:8.4656%;top:89.9110%;min-width:3.4349%;min-height:2.0616%;--ink:#ff5c00;--font-size:2.3923cqw">04</span>
+<span class="pdf-line" style="left:50.0605%;top:91.6338%;min-width:40.6985%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">W E A R A B L E  B I O S I G N A L  S E N S I N G  S E R I E S</span>
+<span class="pdf-line" style="left:65.9500%;top:89.5664%;min-width:24.7247%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">可穿戴生物信号传感系列</span>
+<span class="pdf-line" style="left:12.2664%;top:90.6622%;min-width:2.6210%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">/  1 1</span>
+</div></section>
+<section class="pdf-page pdf-page-05" aria-label="硬件产品手册第 5 页"><img class="pdf-art" src="hardware-pages/page-05.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.1971%;top:9.9462%;min-width:43.1182%;min-height:5.0208%;--ink:#ffffff;--font-size:4.9047cqw">8通道肌电采集手环</span>
+<span class="pdf-line" style="left:8.2468%;top:15.0418%;min-width:38.6096%;min-height:2.2759%;--ink:#ffffff;--font-size:2.6409cqw">8-Channel sEMG Wristband</span>
+<span class="pdf-line" style="left:8.5420%;top:23.9030%;min-width:9.7119%;min-height:1.5921%;--ink:#ffffff;--font-size:1.5552cqw">从神经数据到</span>
+<span class="pdf-line" style="left:8.5420%;top:25.4654%;min-width:6.4493%;min-height:1.5921%;--ink:#ffffff;--font-size:1.5552cqw">神经智能</span>
+<span class="pdf-line" style="left:8.5523%;top:27.8963%;min-width:7.4621%;min-height:0.9427%;--ink:#ffffff;--font-size:1.0939cqw">From Neural</span>
+<span class="pdf-line" style="left:8.5523%;top:28.9704%;min-width:8.7012%;min-height:0.9427%;--ink:#ffffff;--font-size:1.0939cqw">Data to Neural</span>
+<span class="pdf-line" style="left:8.5523%;top:30.0445%;min-width:7.3613%;min-height:0.9427%;--ink:#ffffff;--font-size:1.0939cqw">Intelligence.</span>
+<span class="pdf-line" style="left:28.2644%;top:26.3587%;min-width:57.7207%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">8通道肌电采集手环是一款面向研究与应用开发的可穿戴生物信号采集设备。它以轻</span>
+<span class="pdf-line" style="left:28.2644%;top:28.2686%;min-width:58.3905%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">量、舒适的设计，采集高信噪比、低噪声的多通道表面肌电信号，并提供标准化数据</span>
+<span class="pdf-line" style="left:28.2644%;top:30.1785%;min-width:23.6273%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">接口，便于算法开发与应用集成。</span>
+<span class="pdf-line" style="left:32.9956%;top:35.2361%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">产品特点</span>
+<span class="pdf-line" style="left:32.1361%;top:48.4622%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">技术规格</span>
+<span class="pdf-line" style="left:28.6709%;top:55.2641%;min-width:4.5759%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">采样率</span>
+<span class="pdf-line" style="left:37.1357%;top:55.1704%;min-width:8.1809%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">≤ 2,000 Hz</span>
+<span class="pdf-line" style="left:60.8841%;top:55.1704%;min-width:10.9769%;min-height:1.2972%;--ink:#000000;--font-size:1.5052cqw">电池续航≥ 12 h</span>
+<span class="pdf-line" style="left:28.6576%;top:65.2239%;min-width:6.1112%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">输入噪声</span>
+<span class="pdf-line" style="left:37.1412%;top:65.1303%;min-width:7.5442%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">≤ 1 μVrms</span>
+<span class="pdf-line" style="left:60.8841%;top:65.1303%;min-width:10.2338%;min-height:1.2972%;--ink:#000000;--font-size:1.5052cqw">防护等级IP54</span>
+<span class="pdf-line" style="left:85.2072%;top:89.9109%;min-width:3.2852%;min-height:2.1937%;--ink:#ff5a00;--font-size:2.5456cqw">05</span>
+<span class="pdf-line" style="left:31.2649%;top:23.5071%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">产品概述</span>
+<span class="pdf-line" style="left:28.1401%;top:23.7611%;min-width:2.3736%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">01</span>
+<span class="pdf-line" style="left:78.9667%;top:24.3281%;min-width:12.9393%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">P R O D U C T  O V E R V I E W</span>
+<span class="pdf-line" style="left:28.8396%;top:35.5866%;min-width:2.8058%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">02</span>
+<span class="pdf-line" style="left:79.2626%;top:35.8992%;min-width:12.6492%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">P R O D U C T  F E A T U R E S</span>
+<span class="pdf-line" style="left:29.9109%;top:38.0646%;min-width:13.4766%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">8通道表面肌电采集</span>
+<span class="pdf-line" style="left:62.7866%;top:38.2111%;min-width:6.2457%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">轻量舒适</span>
+<span class="pdf-line" style="left:29.8831%;top:39.4868%;min-width:20.8641%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">8-Channel sEMG Acquisition</span>
+<span class="pdf-line" style="left:62.7019%;top:39.4868%;min-width:19.9666%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Lightweight &amp; Comfortable</span>
+<span class="pdf-line" style="left:29.8912%;top:41.4334%;min-width:15.7266%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">高信噪比与信号稳定性</span>
+<span class="pdf-line" style="left:62.7481%;top:41.4334%;min-width:10.6475%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">开放 SDK / API</span>
+<span class="pdf-line" style="left:29.8862%;top:42.7091%;min-width:19.8331%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">High SNR &amp; Signal Stability</span>
+<span class="pdf-line" style="left:62.7645%;top:42.7091%;min-width:11.3632%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Open SDK / API</span>
+<span class="pdf-line" style="left:28.7538%;top:48.7324%;min-width:2.8058%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">03</span>
+<span class="pdf-line" style="left:74.5386%;top:48.9900%;min-width:16.3126%;min-height:0.7285%;--ink:#ffffff;--font-size:0.8453cqw">T E C H N I C A L  S P E C I F I C A T I O N S</span>
+<span class="pdf-line" style="left:28.8298%;top:51.5398%;min-width:3.0854%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">通道</span>
+<span class="pdf-line" style="left:37.1979%;top:51.6586%;min-width:0.9694%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">8</span>
+<span class="pdf-line" style="left:61.0564%;top:51.5398%;min-width:3.0854%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">无线</span>
+<span class="pdf-line" style="left:67.5785%;top:51.6586%;min-width:11.0566%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">Bluetooth 5.2</span>
+<span class="pdf-line" style="left:28.8095%;top:52.6689%;min-width:6.7875%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Channels</span>
+<span class="pdf-line" style="left:60.8985%;top:52.8345%;min-width:5.9893%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Wireless</span>
+<span class="pdf-line" style="left:28.6389%;top:56.2033%;min-width:10.6297%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Sampling Rate</span>
+<span class="pdf-line" style="left:60.8813%;top:56.2033%;min-width:8.2715%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Battery Life</span>
+<span class="pdf-line" style="left:28.6369%;top:58.3927%;min-width:12.9628%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">ADC 分辨率24 bit</span>
+<span class="pdf-line" style="left:60.9108%;top:58.4864%;min-width:3.0406%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">重量</span>
+<span class="pdf-line" style="left:67.6351%;top:58.3927%;min-width:4.6527%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">≈ 28 g</span>
+<span class="pdf-line" style="left:28.6346%;top:59.5721%;min-width:11.2625%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">ADC Resolution</span>
+<span class="pdf-line" style="left:28.6576%;top:61.8552%;min-width:6.1112%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">输入范围</span>
+<span class="pdf-line" style="left:37.1002%;top:61.7615%;min-width:12.2661%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">±5 mV – ±10 mV</span>
+<span class="pdf-line" style="left:60.9108%;top:61.8552%;min-width:3.0406%;min-height:1.0641%;--ink:#000000;--font-size:1.5052cqw">尺寸</span>
+<span class="pdf-line" style="left:67.4857%;top:61.7615%;min-width:21.8469%;min-height:1.2972%;--ink:#ffffff;--font-size:1.5052cqw">Adjustable (≈ 140 – 210 mm)</span>
+<span class="pdf-line" style="left:28.6501%;top:62.7944%;min-width:8.9746%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Input Range</span>
+<span class="pdf-line" style="left:60.8797%;top:62.7944%;min-width:8.5139%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Dimensions</span>
+<span class="pdf-line" style="left:28.6592%;top:66.1632%;min-width:8.3148%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Input Noise</span>
+<span class="pdf-line" style="left:60.8861%;top:66.1632%;min-width:7.5598%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Protection</span>
+<span class="pdf-line" style="left:9.2397%;top:90.3392%;min-width:17.9213%;min-height:1.1010%;--ink:#ffffff;--font-size:1.2776cqw">O M N I - I N T E L L I G E N C E</span>
+<span class="pdf-line" style="left:88.5685%;top:90.5577%;min-width:2.5351%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">/  1 1</span>
+</div></section>
+<section class="pdf-page pdf-page-06" aria-label="硬件产品手册第 6 页"><img class="pdf-art" src="hardware-pages/page-06.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.2621%;top:11.4813%;min-width:37.0283%;min-height:4.5415%;--ink:#000000;--font-size:4.4365cqw">便携脑电采集系统</span>
+<span class="pdf-line" style="left:8.2621%;top:11.4813%;min-width:37.0283%;min-height:4.5415%;--ink:#ffffff;--font-size:4.4365cqw">便携脑电采集系统</span>
+<span class="pdf-line" style="left:8.5255%;top:16.4909%;min-width:11.2401%;min-height:1.6807%;--ink:#ffffff;--font-size:1.9503cqw">OMNI-BCI</span>
+<span class="pdf-line" style="left:8.3729%;top:18.4913%;min-width:25.9395%;min-height:0.8832%;--ink:#ffffff;--font-size:1.0249cqw">P O R T A B L E  E E G  A C Q U I S I T I O N  D E V I C E</span>
+<span class="pdf-line" style="left:24.2686%;top:22.2352%;min-width:5.2872%;min-height:1.6214%;--ink:#ffffff;--font-size:1.8815cqw">64ch</span>
+<span class="pdf-line" style="left:15.7738%;top:22.2352%;min-width:5.1367%;min-height:1.6214%;--ink:#ff5700;--font-size:1.8815cqw">32ch</span>
+<span class="pdf-line" style="left:8.6068%;top:22.2352%;min-width:3.9099%;min-height:1.6214%;--ink:#ffffff;--font-size:1.8815cqw">8ch</span>
+<span class="pdf-line" style="left:8.6037%;top:90.0338%;min-width:3.6543%;min-height:2.2759%;--ink:#ff5700;--font-size:2.6409cqw">06</span>
+<span class="pdf-line" style="left:57.2441%;top:91.6586%;min-width:33.4541%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">P O R T A B L E  E E G  A C Q U I S I T I O N  S E R I E S</span>
+<span class="pdf-line" style="left:72.6291%;top:89.5664%;min-width:17.9524%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">便携脑电采集系列</span>
+<span class="pdf-line" style="left:12.7070%;top:90.6939%;min-width:2.3383%;min-height:1.3831%;--ink:#ffffff;--font-size:1.6050cqw">/ 1 1</span>
+</div></section>
+<section class="pdf-page pdf-page-07" aria-label="硬件产品手册第 7 页"><img class="pdf-art" src="hardware-pages/page-07.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.2977%;top:8.9443%;min-width:33.3804%;min-height:4.1993%;--ink:#ffffff;--font-size:4.1022cqw">便携脑电采集系统</span>
+<span class="pdf-line" style="left:8.5216%;top:13.1883%;min-width:11.7644%;min-height:1.9485%;--ink:#ffffff;--font-size:2.2610cqw">OMNI-BCI</span>
+<span class="pdf-line" style="left:8.5361%;top:21.5772%;min-width:10.2504%;min-height:1.6797%;--ink:#ffffff;--font-size:1.6409cqw">从神经数据到</span>
+<span class="pdf-line" style="left:8.5361%;top:23.2372%;min-width:6.8066%;min-height:1.6797%;--ink:#ffffff;--font-size:1.6409cqw">神经智能</span>
+<span class="pdf-line" style="left:8.5461%;top:25.7518%;min-width:7.8857%;min-height:0.9272%;--ink:#ffffff;--font-size:1.0760cqw">From Neural</span>
+<span class="pdf-line" style="left:8.5461%;top:26.7283%;min-width:9.2677%;min-height:0.9272%;--ink:#ffffff;--font-size:1.0760cqw">Data to Neural</span>
+<span class="pdf-line" style="left:8.5461%;top:27.7048%;min-width:7.8949%;min-height:0.9272%;--ink:#ffffff;--font-size:1.0760cqw">Intelligence.</span>
+<span class="pdf-line" style="left:28.1259%;top:23.8646%;min-width:58.4023%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">OMNI-BCI 是一款便携脑电采集系统，提供 8、32、64 通道三种型号，以 32 通道型</span>
+<span class="pdf-line" style="left:28.1259%;top:25.6605%;min-width:58.3299%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">号为例，重量 54 g，电池续航 8 h，设备支持 250 / 500 / 1,000 Hz 三档采样率，以</span>
+<span class="pdf-line" style="left:28.1259%;top:27.4564%;min-width:57.4709%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">及接收器、BLE 和有线三种传输方式，具备 32 GB 离线存储能力，并支持外接硬触</span>
+<span class="pdf-line" style="left:28.1259%;top:29.2523%;min-width:56.0527%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">发打标，同步精度为 1 ms，便于在采集中记录外部事件标记，并支持二次开发。</span>
+<span class="pdf-line" style="left:37.0964%;top:66.2127%;min-width:13.3648%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">支持，同步精度 1 ms</span>
+<span class="pdf-line" style="left:58.5473%;top:66.2127%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">二次开发</span>
+<span class="pdf-line" style="left:83.9237%;top:89.5618%;min-width:3.4743%;min-height:2.1937%;--ink:#ff5700;--font-size:2.5456cqw">07</span>
+<span class="pdf-line" style="left:8.5111%;top:15.6455%;min-width:12.5618%;min-height:0.9272%;--ink:#ffffff;--font-size:1.0760cqw">8 c h  /  3 2 c h  /  6 4 c h</span>
+<span class="pdf-line" style="left:31.1209%;top:21.0086%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">产品概述</span>
+<span class="pdf-line" style="left:28.4368%;top:21.3948%;min-width:2.4817%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">01</span>
+<span class="pdf-line" style="left:78.9716%;top:22.0430%;min-width:12.4500%;min-height:0.7582%;--ink:#ffffff;--font-size:0.8798cqw">P R O D U C T  O V E R V I E W</span>
+<span class="pdf-line" style="left:31.8242%;top:31.9938%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">通道型号</span>
+<span class="pdf-line" style="left:28.6948%;top:32.2041%;min-width:2.9140%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">02</span>
+<span class="pdf-line" style="left:80.4515%;top:32.8817%;min-width:10.9777%;min-height:0.7582%;--ink:#ffffff;--font-size:0.8798cqw">C H A N N E L  M O D E L S</span>
+<span class="pdf-line" style="left:29.8631%;top:37.5353%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">通道</span>
+<span class="pdf-line" style="left:51.1033%;top:37.5353%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">通道</span>
+<span class="pdf-line" style="left:29.8631%;top:39.1464%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">重量</span>
+<span class="pdf-line" style="left:37.3310%;top:39.2354%;min-width:2.5276%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">45 g</span>
+<span class="pdf-line" style="left:51.1033%;top:39.1464%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">重量</span>
+<span class="pdf-line" style="left:58.5712%;top:39.2354%;min-width:2.5276%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">54 g</span>
+<span class="pdf-line" style="left:37.2531%;top:40.5717%;min-width:11.4468%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">250 / 500 / 1,000 Hz</span>
+<span class="pdf-line" style="left:58.4933%;top:40.5536%;min-width:11.4468%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">250 / 500 / 1,000 Hz</span>
+<span class="pdf-line" style="left:51.0935%;top:40.6111%;min-width:3.3318%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">采样率</span>
+<span class="pdf-line" style="left:72.3239%;top:40.6111%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">传输方式</span>
+<span class="pdf-line" style="left:79.8150%;top:40.6111%;min-width:12.1692%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">三种（延续 32ch 方案）</span>
+<span class="pdf-line" style="left:29.8434%;top:42.2223%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">放大增益</span>
+<span class="pdf-line" style="left:37.3323%;top:42.3112%;min-width:2.0688%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">24×</span>
+<span class="pdf-line" style="left:51.0836%;top:42.2223%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">电池续航</span>
+<span class="pdf-line" style="left:58.5774%;top:42.3112%;min-width:1.8205%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">8 h</span>
+<span class="pdf-line" style="left:72.3239%;top:43.0407%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">其他特性</span>
+<span class="pdf-line" style="left:79.6931%;top:42.7733%;min-width:11.2228%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">离线存储、外接硬触发</span>
+<span class="pdf-line" style="left:79.6931%;top:43.9135%;min-width:2.2025%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">打标</span>
+<span class="pdf-line" style="left:79.6931%;top:45.0538%;min-width:9.7342%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">较 32 通道设备增加</span>
+<span class="pdf-line" style="left:58.4869%;top:43.8341%;min-width:11.4739%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">接收器｜BLE｜有线 USB</span>
+<span class="pdf-line" style="left:37.3372%;top:43.9224%;min-width:1.8205%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">8 h</span>
+<span class="pdf-line" style="left:51.0836%;top:43.8334%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">传输方式</span>
+<span class="pdf-line" style="left:29.8434%;top:45.2981%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">通信方式</span>
+<span class="pdf-line" style="left:37.2610%;top:45.2981%;min-width:10.6535%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">BLE 无线 + 有线 USB</span>
+<span class="pdf-line" style="left:51.0850%;top:45.4542%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">离线存储</span>
+<span class="pdf-line" style="left:72.4718%;top:46.1865%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">二次开发</span>
+<span class="pdf-line" style="left:79.8150%;top:46.1865%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">支持</span>
+<span class="pdf-line" style="left:51.0755%;top:46.9189%;min-width:5.5886%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">硬触发打标</span>
+<span class="pdf-line" style="left:37.2610%;top:46.9667%;min-width:2.7007%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">10 m</span>
+<span class="pdf-line" style="left:29.8248%;top:46.9616%;min-width:6.8370%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">BLE 通信距离</span>
+<span class="pdf-line" style="left:29.8448%;top:48.3836%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">二次开发</span>
+<span class="pdf-line" style="left:37.2844%;top:48.3836%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">支持</span>
+<span class="pdf-line" style="left:51.0850%;top:48.3836%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">二次开发</span>
+<span class="pdf-line" style="left:58.5747%;top:48.3836%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">支持</span>
+<span class="pdf-line" style="left:32.1209%;top:53.1016%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">技术规格</span>
+<span class="pdf-line" style="left:28.8424%;top:53.5166%;min-width:2.8058%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">03</span>
+<span class="pdf-line" style="left:73.5922%;top:54.1198%;min-width:17.0971%;min-height:0.7582%;--ink:#545454;--font-size:0.8798cqw">T E C H N I C A L  S P E C I F I C A T I O N S</span>
+<span class="pdf-line" style="left:28.7567%;top:55.3879%;min-width:9.7353%;min-height:1.1014%;--ink:#ffffff;--font-size:1.0760cqw">以下为 32 通道型号</span>
+<span class="pdf-line" style="left:28.8342%;top:57.4245%;min-width:2.7548%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">通道</span>
+<span class="pdf-line" style="left:37.1932%;top:57.6679%;min-width:1.6071%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">32</span>
+<span class="pdf-line" style="left:69.9930%;top:57.6679%;min-width:3.1601%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">54 g</span>
+<span class="pdf-line" style="left:58.5650%;top:58.5468%;min-width:5.6572%;min-height:1.1582%;--ink:#545454;--font-size:1.3440cqw">Weight</span>
+<span class="pdf-line" style="left:28.8226%;top:60.5004%;min-width:4.1656%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">采样率</span>
+<span class="pdf-line" style="left:28.8226%;top:60.5004%;min-width:4.1656%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">采样率</span>
+<span class="pdf-line" style="left:37.0886%;top:60.5973%;min-width:14.3115%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">250 / 500 / 1,000 Hz</span>
+<span class="pdf-line" style="left:58.5473%;top:60.5004%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">电池续航</span>
+<span class="pdf-line" style="left:70.0002%;top:60.5973%;min-width:2.2761%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">8 h</span>
+<span class="pdf-line" style="left:28.7987%;top:61.6227%;min-width:11.7030%;min-height:1.1582%;--ink:#545454;--font-size:1.3440cqw">Sampling Rate</span>
+<span class="pdf-line" style="left:58.5453%;top:61.6227%;min-width:9.1105%;min-height:1.1582%;--ink:#545454;--font-size:1.3440cqw">Battery Life</span>
+<span class="pdf-line" style="left:28.8110%;top:63.2833%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">传输方式</span>
+<span class="pdf-line" style="left:37.0778%;top:63.2833%;min-width:15.6354%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">接收器、BLE、有线 USB</span>
+<span class="pdf-line" style="left:58.5473%;top:63.2833%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">离线存储</span>
+<span class="pdf-line" style="left:28.7971%;top:64.4056%;min-width:10.2501%;min-height:1.1582%;--ink:#545454;--font-size:1.3440cqw">Transmission</span>
+<span class="pdf-line" style="left:58.5303%;top:64.4056%;min-width:12.1589%;min-height:1.1582%;--ink:#545454;--font-size:1.3440cqw">Offline Storage</span>
+<span class="pdf-line" style="left:28.8342%;top:67.4814%;min-width:13.7528%;min-height:1.1582%;--ink:#545454;--font-size:1.3440cqw">Hardware Trigger</span>
+<span class="pdf-line" style="left:28.7993%;top:66.2127%;min-width:6.9872%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">硬触发打标</span>
+<span class="pdf-line" style="left:69.9963%;top:66.2127%;min-width:2.7548%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">支持</span>
+<span class="pdf-line" style="left:58.4702%;top:67.4814%;min-width:18.2811%;min-height:1.1582%;--ink:#545454;--font-size:1.3440cqw">Secondary Development</span>
+<span class="pdf-line" style="left:9.4157%;top:90.9252%;min-width:17.9213%;min-height:1.1010%;--ink:#ffffff;--font-size:1.2776cqw">O M N I - I N T E L L I G E N C E</span>
+<span class="pdf-line" style="left:88.0186%;top:90.2500%;min-width:3.0795%;min-height:1.3534%;--ink:#545454;--font-size:1.5704cqw">/  1 1</span>
+<span class="pdf-line" style="left:37.3205%;top:37.6624%;min-width:2.9492%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">8通道</span>
+<span class="pdf-line" style="left:58.2197%;top:37.6624%;min-width:3.5423%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">32通道</span>
+<span class="pdf-line" style="left:58.6480%;top:45.3870%;min-width:2.4136%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">32 h</span>
+<span class="pdf-line" style="left:29.8631%;top:43.8192%;min-width:4.4602%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">电池续航</span>
+<span class="pdf-line" style="left:29.6427%;top:40.4828%;min-width:3.3318%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">采样率</span>
+<span class="pdf-line" style="left:72.8054%;top:37.4639%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">通道</span>
+<span class="pdf-line" style="left:79.6931%;top:37.5910%;min-width:3.6928%;min-height:0.9264%;--ink:#ffffff;--font-size:1.0750cqw">64通道</span>
+<span class="pdf-line" style="left:58.6480%;top:46.9842%;min-width:10.0783%;min-height:0.9264%;--ink:#000000;--font-size:1.0750cqw">支持，同步精度1ms</span>
+<span class="pdf-line" style="left:72.7804%;top:39.1464%;min-width:2.2034%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">重量</span>
+<span class="pdf-line" style="left:79.8150%;top:39.0566%;min-width:9.7342%;min-height:1.1004%;--ink:#ffffff;--font-size:1.0750cqw">较 32 通道设备增加</span>
+<span class="pdf-line" style="left:70.0002%;top:63.3802%;min-width:3.0176%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">32 h</span>
+</div></section>
+<section class="pdf-page pdf-page-08" aria-label="硬件产品手册第 8 页"><img class="pdf-art" src="hardware-pages/page-08.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.2417%;top:10.5920%;min-width:24.3948%;min-height:6.0190%;--ink:#ffffff;--font-size:5.8798cqw">柔性电极</span>
+<span class="pdf-line" style="left:8.3255%;top:16.6174%;min-width:30.3538%;min-height:1.7676%;--ink:#ffffff;--font-size:2.0511cqw">F L E X I B L E  E L E C T R O D E</span>
+<span class="pdf-line" style="left:8.6041%;top:89.8094%;min-width:3.6649%;min-height:2.2390%;--ink:#ff5c04;--font-size:2.5981cqw">08</span>
+<span class="pdf-line" style="left:63.6064%;top:91.4940%;min-width:26.9587%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">F L E X I B L E  E L E C T R O D E  S E R I E S</span>
+<span class="pdf-line" style="left:77.0147%;top:89.5773%;min-width:13.4376%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">柔性电极系列</span>
+<span class="pdf-line" style="left:12.5622%;top:90.6061%;min-width:2.2377%;min-height:1.3236%;--ink:#ffffff;--font-size:1.5359cqw">/ 1 1</span>
+</div></section>
+<section class="pdf-page pdf-page-09" aria-label="硬件产品手册第 9 页"><img class="pdf-art" src="hardware-pages/page-09.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.4306%;top:9.2138%;min-width:20.3476%;min-height:5.0208%;--ink:#ffffff;--font-size:4.9047cqw">柔性电极</span>
+<span class="pdf-line" style="left:8.3646%;top:14.3577%;min-width:26.7011%;min-height:1.6498%;--ink:#ffffff;--font-size:1.9144cqw">FLEXIBLE ELECTRODE</span>
+<span class="pdf-line" style="left:8.5302%;top:19.3842%;min-width:10.8855%;min-height:1.7844%;--ink:#ffffff;--font-size:1.7431cqw">从神经数据到</span>
+<span class="pdf-line" style="left:8.5302%;top:21.1418%;min-width:7.2286%;min-height:1.7844%;--ink:#ffffff;--font-size:1.7431cqw">神经智能</span>
+<span class="pdf-line" style="left:8.5322%;top:23.9416%;min-width:10.6552%;min-height:0.9427%;--ink:#ffffff;--font-size:1.0939cqw">From Neural Data</span>
+<span class="pdf-line" style="left:8.5322%;top:25.0157%;min-width:5.5088%;min-height:0.9427%;--ink:#ffffff;--font-size:1.0939cqw">to Neural</span>
+<span class="pdf-line" style="left:8.5322%;top:26.0898%;min-width:7.3613%;min-height:0.9427%;--ink:#ffffff;--font-size:1.0939cqw">Intelligence.</span>
+<span class="pdf-line" style="left:28.6874%;top:22.5325%;min-width:60.7976%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">柔性电极采用 TPU 基底与印刷液态金属导电结构，触点覆盖水凝胶，兼顾低阻抗接触与</span>
+<span class="pdf-line" style="left:28.6874%;top:24.5280%;min-width:58.8160%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">舒适佩戴。产品便于携带，可连续佩戴 24 小时，并可与 OMNI-BCI 8ch、OMNI-BCI</span>
+<span class="pdf-line" style="left:28.6874%;top:26.5234%;min-width:42.6072%;min-height:1.5409%;--ink:#ffffff;--font-size:1.5052cqw">32ch 等脑电采集设备配合使用。贴合后阻抗通常约为 1 kΩ。</span>
+<span class="pdf-line" style="left:30.6335%;top:43.4604%;min-width:12.3558%;min-height:1.3984%;--ink:#ffffff;--font-size:1.3660cqw">可连续佩戴 24 小时</span>
+<span class="pdf-line" style="left:62.9539%;top:43.4604%;min-width:17.4567%;min-height:1.3984%;--ink:#ffffff;--font-size:1.3660cqw">兼容 OMNI-BCI 8ch、32ch</span>
+<span class="pdf-line" style="left:29.2417%;top:68.7120%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">兼容设备</span>
+<span class="pdf-line" style="left:36.5618%;top:68.7120%;min-width:20.9622%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">OMNI-BCI 8ch、OMNI-BCI 32ch</span>
+<span class="pdf-line" style="left:30.5361%;top:38.3340%;min-width:21.7911%;min-height:1.3984%;--ink:#ffffff;--font-size:1.3660cqw">TPU 基底与印刷液态金属导电结构</span>
+<span class="pdf-line" style="left:36.5555%;top:58.1662%;min-width:21.6037%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">TPU 基底 + 印刷液态金属导电结构</span>
+<span class="pdf-line" style="left:30.5539%;top:39.8538%;min-width:20.1912%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">TPU Substrate with Printed Liquid Metal</span>
+<span class="pdf-line" style="left:31.7871%;top:18.8471%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">产品概述</span>
+<span class="pdf-line" style="left:33.2301%;top:34.5382%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">产品特点</span>
+<span class="pdf-line" style="left:33.6049%;top:53.1273%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">技术规格</span>
+<span class="pdf-line" style="left:62.9360%;top:45.1267%;min-width:19.2855%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">Compatible with OMNI-BCI 8ch &amp; 32ch</span>
+<span class="pdf-line" style="left:30.5931%;top:45.1267%;min-width:16.3570%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">Continuous Wear up to 24 Hours</span>
+<span class="pdf-line" style="left:8.9575%;top:89.4635%;min-width:15.7294%;min-height:1.0260%;--ink:#ffffff;--font-size:1.1906cqw">OMNI-INTELLIGENCE</span>
+<span class="pdf-line" style="left:63.0313%;top:38.3340%;min-width:9.9584%;min-height:1.3984%;--ink:#ffffff;--font-size:1.3660cqw">水凝胶触点覆盖</span>
+<span class="pdf-line" style="left:74.2807%;top:54.3542%;min-width:16.5882%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">TECHNICAL SPECIFICATIONS</span>
+<span class="pdf-line" style="left:62.9924%;top:39.8538%;min-width:13.7985%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">Hydrogel-Covered Contacts</span>
+<span class="pdf-line" style="left:36.6478%;top:63.2926%;min-width:12.1704%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">可连续佩戴 24 小时</span>
+<span class="pdf-line" style="left:78.9743%;top:19.7876%;min-width:12.2490%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">PRODUCT OVERVIEW</span>
+<span class="pdf-line" style="left:79.2702%;top:35.4597%;min-width:11.9589%;min-height:0.7880%;--ink:#ffffff;--font-size:0.9144cqw">PRODUCT FEATURES</span>
+<span class="pdf-line" style="left:29.2417%;top:63.2926%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">佩戴时长</span>
+<span class="pdf-line" style="left:29.2524%;top:70.2912%;min-width:14.6574%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Compatible Devices</span>
+<span class="pdf-line" style="left:67.7532%;top:58.1662%;min-width:6.9872%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">水凝胶覆盖</span>
+<span class="pdf-line" style="left:60.4457%;top:64.3863%;min-width:14.5192%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Contact Impedance</span>
+<span class="pdf-line" style="left:29.2417%;top:58.1662%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">基底材料</span>
+<span class="pdf-line" style="left:60.4428%;top:58.1662%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">触点设计</span>
+<span class="pdf-line" style="left:82.9063%;top:90.0031%;min-width:3.4294%;min-height:2.2163%;--ink:#ff5400;--font-size:2.5718cqw">09</span>
+<span class="pdf-line" style="left:60.4428%;top:63.2926%;min-width:5.5764%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">接触阻抗</span>
+<span class="pdf-line" style="left:67.7748%;top:63.2926%;min-width:4.7870%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">约 1 kΩ</span>
+<span class="pdf-line" style="left:87.0075%;top:90.7111%;min-width:2.4147%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">/ 11</span>
+<span class="pdf-line" style="left:29.2524%;top:64.6798%;min-width:7.8946%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Wear Time</span>
+<span class="pdf-line" style="left:29.2470%;top:59.4065%;min-width:7.0695%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Substrate</span>
+<span class="pdf-line" style="left:60.4573%;top:59.4065%;min-width:5.7610%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Contact</span>
+<span class="pdf-line" style="left:29.7655%;top:34.9520%;min-width:3.0211%;min-height:1.8532%;--ink:#ff5400;--font-size:2.1504cqw">02</span>
+<span class="pdf-line" style="left:30.1806%;top:53.5326%;min-width:3.0211%;min-height:1.8532%;--ink:#ff5400;--font-size:2.1504cqw">03</span>
+<span class="pdf-line" style="left:28.8757%;top:19.2229%;min-width:2.5888%;min-height:1.8532%;--ink:#ff5400;--font-size:2.1504cqw">01</span>
+</div></section>
+<section class="pdf-page pdf-page-10" aria-label="硬件产品手册第 10 页"><img class="pdf-art" src="hardware-pages/page-10.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.3573%;top:14.2642%;min-width:27.7163%;min-height:4.5415%;--ink:#ffffff;--font-size:4.4365cqw">车载脑电头环</span>
+<span class="pdf-line" style="left:8.3169%;top:19.0555%;min-width:31.4992%;min-height:1.6045%;--ink:#ffffff;--font-size:1.8619cqw">IN-VEHICLE EEG HEADBAND</span>
+<span class="pdf-line" style="left:8.6024%;top:90.0155%;min-width:2.8943%;min-height:2.1937%;--ink:#ff5704;--font-size:2.5456cqw">10</span>
+<span class="pdf-line" style="left:69.1491%;top:91.6487%;min-width:21.7554%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">I N - V E H I C L E  E E G  S E R I E S</span>
+<span class="pdf-line" style="left:76.8516%;top:89.5565%;min-width:13.9784%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">车载脑电系列</span>
+<span class="pdf-line" style="left:12.8523%;top:90.6623%;min-width:2.6210%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">/  1 1</span>
+</div></section>
+<section class="pdf-page pdf-page-11" aria-label="硬件产品手册第 11 页"><img class="pdf-art" src="hardware-pages/page-11.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.3541%;top:10.0316%;min-width:27.7574%;min-height:4.5486%;--ink:#ffffff;--font-size:4.4434cqw">车载脑电头环</span>
+<span class="pdf-line" style="left:8.2860%;top:14.4482%;min-width:34.7957%;min-height:1.9783%;--ink:#ffffff;--font-size:2.2956cqw">IN-VEHICLE EEG HEADBAND</span>
+<span class="pdf-line" style="left:28.1075%;top:25.9428%;min-width:59.9766%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">车载座椅助眠系统的可选配件。停车后于车内午休（25–45 min）或长途休憩（60–120 min）时</span>
+<span class="pdf-line" style="left:28.1075%;top:27.6246%;min-width:38.0251%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">佩戴，采集脑电判断睡眠状态，结合其他信号实现下列功能。</span>
+<span class="pdf-line" style="left:78.9716%;top:23.8006%;min-width:12.4500%;min-height:0.7582%;--ink:#ffffff;--font-size:0.8798cqw">P R O D U C T  O V E R V I E W</span>
+<span class="pdf-line" style="left:29.9835%;top:35.0149%;min-width:19.6845%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">随睡眠状态自动调节振动与按摩</span>
+<span class="pdf-line" style="left:62.9288%;top:35.1614%;min-width:21.0954%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">联动车内环境调节，提高休息质量</span>
+<span class="pdf-line" style="left:60.2819%;top:47.9840%;min-width:7.7249%;min-height:0.8740%;--ink:#000000;--font-size:1.2363cqw">重量（估算）</span>
+<span class="pdf-line" style="left:70.0433%;top:47.8190%;min-width:14.4165%;min-height:1.1902%;--ink:#000000;--font-size:1.2363cqw">约 86 g（目标 &lt; 100 g）</span>
+<span class="pdf-line" style="left:38.7966%;top:53.9324%;min-width:18.4451%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">前额干电极 ×3 + 耳后干电极 ×2</span>
+<span class="pdf-line" style="left:69.9573%;top:53.7865%;min-width:6.2799%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">蓝牙低功耗</span>
+<span class="pdf-line" style="left:38.8644%;top:60.0841%;min-width:10.9972%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">遮光眼罩，约 +18 g</span>
+<span class="pdf-line" style="left:84.5251%;top:89.3490%;min-width:2.1601%;min-height:2.2163%;--ink:#ff5400;--font-size:2.5718cqw">11</span>
+<span class="pdf-line" style="left:31.1209%;top:22.9127%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">产品概述</span>
+<span class="pdf-line" style="left:8.5412%;top:23.2613%;min-width:9.8066%;min-height:1.6076%;--ink:#ffffff;--font-size:1.5704cqw">从神经数据到</span>
+<span class="pdf-line" style="left:8.5412%;top:24.7260%;min-width:6.5121%;min-height:1.6076%;--ink:#ffffff;--font-size:1.5704cqw">神经智能</span>
+<span class="pdf-line" style="left:28.4954%;top:23.2740%;min-width:2.3736%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">01</span>
+<span class="pdf-line" style="left:8.5539%;top:27.4952%;min-width:9.1815%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">From Neural</span>
+<span class="pdf-line" style="left:8.5539%;top:28.8065%;min-width:10.7061%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Data to Neural</span>
+<span class="pdf-line" style="left:8.5539%;top:30.1178%;min-width:9.0574%;min-height:1.1582%;--ink:#ffffff;--font-size:1.3440cqw">Intelligence.</span>
+<span class="pdf-line" style="left:31.7702%;top:32.1402%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">产品特点</span>
+<span class="pdf-line" style="left:28.6959%;top:32.4322%;min-width:2.8058%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">02</span>
+<span class="pdf-line" style="left:79.2674%;top:33.0282%;min-width:12.1709%;min-height:0.7582%;--ink:#ffffff;--font-size:0.8798cqw">P R O D U C T  F E A T U R E S</span>
+<span class="pdf-line" style="left:29.9554%;top:36.4541%;min-width:30.0316%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Vibration &amp; Massage Adjusted to Sleep State</span>
+<span class="pdf-line" style="left:62.9283%;top:36.4541%;min-width:28.3527%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Linked In-Cabin Environment Adjustment</span>
+<span class="pdf-line" style="left:29.9973%;top:38.2372%;min-width:18.2737%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">午睡适时唤醒，防止午睡昏沉</span>
+<span class="pdf-line" style="left:62.9425%;top:38.2372%;min-width:19.6845%;min-height:1.3758%;--ink:#ffffff;--font-size:1.3440cqw">后段纯软织物带，后脑无硬质件</span>
+<span class="pdf-line" style="left:29.9969%;top:39.5300%;min-width:26.2717%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Timed Wake-up to Prevent Grogginess</span>
+<span class="pdf-line" style="left:62.9083%;top:39.5300%;min-width:30.4763%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Soft Rear Band, No Hard Parts at the Occiput</span>
+<span class="pdf-line" style="left:31.7702%;top:44.2971%;min-width:8.9227%;min-height:2.2013%;--ink:#ffffff;--font-size:2.1504cqw">技术规格</span>
+<span class="pdf-line" style="left:28.6959%;top:44.6994%;min-width:2.8058%;min-height:1.8532%;--ink:#ff5700;--font-size:2.1504cqw">03</span>
+<span class="pdf-line" style="left:74.3921%;top:45.2116%;min-width:16.3126%;min-height:0.7285%;--ink:#ffffff;--font-size:0.8453cqw">T E C H N I C A L  S P E C I F I C A T I O N S</span>
+<span class="pdf-line" style="left:28.6877%;top:47.9840%;min-width:2.5340%;min-height:0.8740%;--ink:#000000;--font-size:1.2363cqw">头围</span>
+<span class="pdf-line" style="left:38.9073%;top:48.0380%;min-width:6.4006%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">52–60 cm</span>
+<span class="pdf-line" style="left:60.2518%;top:48.9173%;min-width:13.0772%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Weight (Estimated)</span>
+<span class="pdf-line" style="left:28.6860%;top:50.8571%;min-width:2.4972%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">带厚</span>
+<span class="pdf-line" style="left:60.3018%;top:50.8571%;min-width:5.0190%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">前额模块</span>
+<span class="pdf-line" style="left:38.8998%;top:50.8565%;min-width:7.6917%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">3 → 10.6 mm</span>
+<span class="pdf-line" style="left:69.9488%;top:50.9673%;min-width:7.7055%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">45 × 14 mm</span>
+<span class="pdf-line" style="left:28.6311%;top:51.9932%;min-width:10.4500%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Band Thickness</span>
+<span class="pdf-line" style="left:60.2700%;top:51.9932%;min-width:11.7465%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Forehead Module</span>
+<span class="pdf-line" style="left:28.6860%;top:53.7865%;min-width:2.4972%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">电极</span>
+<span class="pdf-line" style="left:60.3267%;top:53.7865%;min-width:2.4972%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">通信</span>
+<span class="pdf-line" style="left:28.6570%;top:55.0690%;min-width:7.0367%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Electrodes</span>
+<span class="pdf-line" style="left:60.2689%;top:55.0690%;min-width:10.8223%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Communication</span>
+<span class="pdf-line" style="left:28.6860%;top:57.0088%;min-width:2.4972%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">传感</span>
+<span class="pdf-line" style="left:60.3267%;top:57.0088%;min-width:2.4972%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">配色</span>
+<span class="pdf-line" style="left:38.8033%;top:57.0082%;min-width:17.7059%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">六轴 IMU、PPG（心率与呼吸）</span>
+<span class="pdf-line" style="left:69.8805%;top:57.0082%;min-width:15.2338%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">燕麦 Oat / 墨 Ink / 沙 Sand</span>
+<span class="pdf-line" style="left:28.6715%;top:58.1449%;min-width:5.1275%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Sensors</span>
+<span class="pdf-line" style="left:60.2998%;top:58.1449%;min-width:6.7501%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Colorways</span>
+<span class="pdf-line" style="left:28.6611%;top:60.0846%;min-width:5.0190%;min-height:1.2656%;--ink:#ffffff;--font-size:1.2363cqw">选配眼罩</span>
+<span class="pdf-line" style="left:28.6164%;top:61.2207%;min-width:12.3852%;min-height:1.0654%;--ink:#ffffff;--font-size:1.2363cqw">Optional Eye Mask</span>
+<span class="pdf-line" style="left:9.3026%;top:90.3400%;min-width:17.9599%;min-height:1.1046%;--ink:#ffffff;--font-size:1.2818cqw">O M N I - I N T E L L I G E N C E</span>
+<span class="pdf-line" style="left:88.6292%;top:90.0570%;min-width:2.5719%;min-height:1.1772%;--ink:#ffffff;--font-size:1.3660cqw">/  1 1</span>
+</div></section>
+<section class="pdf-page pdf-page-12" aria-label="硬件产品手册第 12 页"><img class="pdf-art" src="hardware-pages/page-12.webp" alt="" draggable="false" loading="lazy"><div class="pdf-text" aria-label="可直接点击修改的原文">
+<span class="pdf-line" style="left:8.3799%;top:33.3757%;min-width:25.3020%;min-height:4.1456%;--ink:#ffffff;--font-size:4.0497cqw">打造脑机接口</span>
+<span class="pdf-line" style="left:8.3799%;top:36.8909%;min-width:21.0515%;min-height:4.1456%;--ink:#ffffff;--font-size:4.0497cqw">基座大模型</span>
+<span class="pdf-line" style="left:8.4390%;top:88.1571%;min-width:19.6940%;min-height:4.8596%;--ink:#ffffff;--font-size:4.7472cqw">全域智能</span>
+<span class="pdf-line" style="left:8.3394%;top:42.2319%;min-width:29.4665%;min-height:1.3248%;--ink:#ffffff;--font-size:1.5373cqw">Understand Human Beyond Words</span>
+<span class="pdf-line" style="left:48.1934%;top:89.1612%;min-width:12.9754%;min-height:2.1265%;--ink:#ffffff;--font-size:2.0773cqw">硬件产品手册</span>
+<span class="pdf-line" style="left:47.9578%;top:91.5680%;min-width:22.9432%;min-height:1.2343%;--ink:#ffffff;--font-size:1.4323cqw">Hardware Product Handbook</span>
+<span class="pdf-line" style="left:8.4101%;top:92.8862%;min-width:22.2880%;min-height:1.2343%;--ink:#ffffff;--font-size:1.4323cqw">O M N I - I N T E L L I G E N C E</span>
+</div></section>
 </main><script src="../page-flip.browser.js"></script><script src="../manual-editor.js"></script></body></html>
