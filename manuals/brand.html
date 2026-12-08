@@ -4,9 +4,8 @@
   section:not(.cover){padding:0!important;overflow:hidden;background:#faf9f6}
   section:not(.cover) .spread-l{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
   section:not(.cover) .spread-r{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
-  section.cover{background:#fff;padding:7%;aspect-ratio:210/297}
-  /* flipbook 模式下 manual-editor.js 会给 section 固定尺寸，这里只处理 standalone 模式 */
-  .flipbook section.cover{padding:7%;aspect-ratio:auto}
+  section.cover{padding:0!important;overflow:hidden;background:#fff}
+  .cover-art{display:block;width:100%;height:100%;object-fit:contain}
 </style>
 </head>
 <body>
@@ -14,7 +13,9 @@
 <main>
 
 <!-- 封面 -->
-<section class="cover" style="width:794px;height:1123px;padding:7%!important;box-sizing:border-box;background:#fff;overflow:hidden"><div class="wordmark">Omni Intelligence</div><h1>Omni<br/>Intelligence</h1><p class="tag">打造脑机接口基座大模型</p><div class="ribbon"></div><p>企业品牌画册</p><footer style="justify-content:flex-end">01</footer></section>
+<section class="cover">
+  <img class="cover-art" src="assets/brand-cover.webp" width="1029" height="1529" alt="全域智能 Omni Intelligence — 打造脑机接口基座大模型 — Understand Human Beyond Words" draggable="false">
+</section>
 
 <!-- 01 目录（单页）-->
 <section><img class="spread-l" src="assets/01.png" alt="目录" style="object-position:center"></section>
