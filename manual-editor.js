@@ -44,7 +44,7 @@
   // The previous brand cover used the first three text edit keys.
   const textKeyOffset = book === 'brand' && pages[0].querySelector('.cover-art') ? 3 : 0;
   candidates.forEach((el, index) => {
-    if (el.closest('[contenteditable="true"]')) return;
+    if (el.closest('[contenteditable="true"],[data-static]')) return;
     const key = `${book}-${index + textKeyOffset}`;
     el.dataset.edit = key;
     el.contentEditable = 'true';
@@ -153,9 +153,21 @@
     if (event.target.closest?.('[data-edit],[data-edit-svg]')) event.stopPropagation();
   }, true);
   const status = controls.querySelector('.page-status');
+  const lastPrintPage = pages.at(-1).dataset.printPage;
   const updateStatus = () => {
     const current = flip.getCurrentPageIndex();
     backCover?.classList.toggle('is-visible', current === pages.length - 1);
+    if (lastPrintPage) {
+      const currentPage = pages[current];
+      const nextPage = pages[current + 1];
+      const facingArtwork = useFacingBlanks && flip.getOrientation() === 'landscape' &&
+        currentPage.classList.contains('data-art-left');
+      const range = facingArtwork ? '–' + nextPage.dataset.printPage : '';
+      const pageLabel = currentPage.dataset.printPage || nextPage.dataset.printPage;
+      status.textContent = `${pageLabel}${range} / ${lastPrintPage}`;
+      notifyParent(false);
+      return;
+    }
     const firstPage = sourceHasBackCover ? current + 1 : useFacingBlanks ? current <= 1 ? 1 : current <= 3 ? 2 : current - 1 : current + 1;
     const visible = sourceHasBackCover ? (useFacingBlanks && flip.getOrientation() === 'landscape' && current > 0 && current + 1 < sourcePageCount ? 2 : 1) : (useFacingBlanks && flip.getOrientation() === 'landscape' && current >= 4 && firstPage + 1 <= sourcePageCount ? 2 : 1);
     const first = backCover && current === pages.length - 1 ? '封底' : String(firstPage).padStart(2, '0');
