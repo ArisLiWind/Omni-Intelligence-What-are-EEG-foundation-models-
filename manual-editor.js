@@ -41,9 +41,11 @@
     pages.push(backCover);
   }
   const candidates = [...main.querySelectorAll('h1,h2,h3,p,span,b,strong,small,li,.chapter')].filter(el => el.textContent.trim() && !el.closest('svg'));
+  // The previous brand cover used the first three text edit keys.
+  const textKeyOffset = book === 'brand' && pages[0].querySelector('.cover-art') ? 3 : 0;
   candidates.forEach((el, index) => {
     if (el.closest('[contenteditable="true"]')) return;
-    const key = `${book}-${index}`;
+    const key = `${book}-${index + textKeyOffset}`;
     el.dataset.edit = key;
     el.contentEditable = 'true';
     el.spellcheck = false;
