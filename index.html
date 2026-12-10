@@ -14,21 +14,28 @@
   <meta property="og:description" content="浏览全域智能品牌、Omni EEG 模型、Omni Data 数据服务与脑电硬件采集介绍。">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Omni Intelligence","alternateName":"全域智能","description":"围绕脑机接口基座大模型，构建数据、模型、硬件接入与开发者生态。"}</script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="products.css">
+  <script src="page-flip.browser.js" defer></script>
+  <script src="products.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
+      <button id="view-logo" type="button" class="wordmark"><img src="favicon.svg" alt="">Omni Intelligence</button>
       <nav class="product-nav" aria-label="产品栏目">
-        <a href="#brand" data-tab="brand" aria-current="page">Omni Intellgence</a>
-        <a href="#model" data-tab="model">Omni EEG Model</a>
-        <a href="#data" data-tab="data">Omni Data Center</a>
-        <a href="#hardware" data-tab="hardware">Omni BCI Hardware</a>
+        <a href="#brand" data-tab="brand" aria-current="page">品牌画册</a>
+        <a href="#model" data-tab="model">Omni EEG</a>
+        <a href="#data" data-tab="data">Omni Data</a>
+        <a href="#hardware" data-tab="hardware">Omni Devices</a>
       </nav>
+      <button id="theme-button" type="button" hidden>纯黑主题</button>
     </div>
   </header>
   <main id="content" class="content-area">
     <iframe id="manual-frame" title="全域智能企业品牌画册" src="manuals/brand.html?embed=1" loading="eager"></iframe>
+    <div id="product-view" hidden></div>
+    <div id="product-print" hidden></div>
   </main>
   <div class="site-controls"><span id="save-state" aria-live="polite">点击页内文字即可编辑 · 自动保存</span><button id="sync-button" type="button">保存</button></div>
   <footer class="site-footer">Omni Intelligence · Understand Human Beyond Words</footer>

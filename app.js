@@ -25,13 +25,14 @@
       if (tab.dataset.tab === key) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     });
-    const destination = `manuals/${tabs[key].file}?embed=1`;
-    if (frame.getAttribute('src') !== destination) {
-      frame.style.height = window.innerWidth <= 760 ? '700px' : `${Math.max(600, window.innerHeight - document.querySelector('.site-header').offsetHeight - 20)}px`;
-      frame.setAttribute('src', destination);
-      frame.title = tabs[key].title;
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    const brand = key === 'brand';
+    frame.hidden = !brand;
+    document.querySelector('.site-controls').hidden = !brand;
+    if (brand) {
+      if (frame.getAttribute('src') !== 'manuals/brand.html?embed=1') frame.src = 'manuals/brand.html?embed=1';
+      resizeFrame();
     }
+    window.showProduct(brand ? null : key);
     document.title = `${tabs[key].title}｜Omni Intelligence`;
   }
   window.addEventListener('hashchange', openTab);
