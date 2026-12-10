@@ -1,6 +1,7 @@
 (() => {
   const tabs = {
-    brand: { title: '全域智能企业品牌画册', file: 'brand.html' },
+    brand: { title: '全域智能｜Omni Intelligence' },
+    'brand-book': { title: '全域智能企业品牌画册' },
     model: { title: 'Omni EEG 脑机接口基座大模型手册', file: 'model.html' },
     data: { title: 'Omni Data 脑机接口数据手册', file: 'data.html' },
     hardware: { title: '全域智能硬件产品手册', file: 'hardware.html' }
@@ -25,7 +26,7 @@
       if (tab.dataset.tab === key) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     });
-    const brand = key === 'brand';
+    const brand = key === 'brand-book';
     frame.hidden = !brand;
     document.querySelector('.site-controls').hidden = !brand;
     if (brand) {

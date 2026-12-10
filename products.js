@@ -1,21 +1,51 @@
 (() => {
   const products = {
+    brand: {
+      title: '全域智能｜Omni Intelligence',
+      headline: '让 AI 读懂大脑',
+      intro: 'Understand Human Beyond Words',
+      manual: 'brand.html',
+      sections: [
+        ['01', '让 AI 读懂大脑', 'Understand Human Beyond Words', '', null, 'signal'],
+        ['02', 'Omni-EEG 基座大模型', '', '', null, 'network'],
+        ['2.1', '大规模神经数据', '', '', null, 'matrix'],
+        ['2.2', '模型能力', '', '', null, 'signal'],
+        ['2.3', '模型 API', '', '', null, 'interface'],
+        ['2.4', '模型私有化与端侧部署', '', '', null, 'network'],
+        ['2.5', '模型场景适配与微调', '', '', null, 'stages'],
+        ['2.6', 'Omni Agents', '', '', null, 'network'],
+        ['2.7', 'OmniEEG-Bench 性能评测', '', '', null, 'benchmark'],
+        ['03', 'Omni Data｜脑机接口数据产品与服务', '', '', null, 'matrix'],
+        ['3.1', '高质量脑机接口数据工厂', '', '', null, 'matrix'],
+        ['3.2', '脑机接口数据采集与管理平台', '', '', null, 'interface'],
+        ['3.3', '脑机接口数据中心建设服务', '', '', null, 'infrastructure'],
+        ['04', '关于全域智能', '', '', null, 'timeline'],
+        ['4.1', '从 NCC Lab 到全域智能', '', '', null, 'timeline'],
+        ['4.2', '核心团队', '', '', null, 'people'],
+        ['4.3', '核心研究', '', '', null, 'network'],
+        ['4.4', '科研成果', '', '', null, 'documents'],
+        ['4.5', '知识产权', '', '', null, 'documents'],
+        ['4.6', '荣誉资质', '', '', null, 'awards'],
+        ['05', '产品生态', '', '', null, 'network'],
+        ['5.1', '产品体系', '', '', null, 'stages'],
+        ['5.2', '行业解决方案', '', '', null, 'matrix']
+      ]
+    },
     model: {
-      title: '脑机接口基座大模型',
+      title: 'Omni-EEG 基座大模型',
       intro: '从神经信号的统一表征出发，支持脑电解码、应用开发与模型评测。',
       manual: 'model.html',
       sections: [
-        ['01', 'Omni-EEG 基座大模型', '统一表征与解码', '通过预训练构建可供下游任务使用的神经信号表征。', 'model-pages/omni-eeg-overview.jpg'],
         ['1.1', '模型能力', '神经信号解码', '面向跨人群、跨设备与跨场景的脑电解码，涵盖状态、反馈、意图与表征。', 'model-pages/neural-decoding.jpg'],
         ['1.2', '模型 API', '应用集成', '通过标准化接口将脑电模型能力接入应用。'],
         ['1.3', '模型私有化与端侧部署', '部署环境', '根据本地计算资源、数据安全要求和应用环境选择部署方式。'],
         ['1.4', '模型场景适配与微调', '下游任务适配', '结合目标任务、采集设备与场景数据开展模型适配和验证。'],
-        ['02', 'Omni Agents', '智能体应用', '探索基于神经信号理解能力的智能体应用。'],
-        ['03', 'OmniEEG-Bench 性能评测', '评测覆盖范围', '评测覆盖 14 个数据集、6 类任务与 58 项任务。']
+        ['', 'Omni Agents', '智能体应用', '探索基于神经信号理解能力的智能体应用。'],
+        ['', 'OmniEEG-Bench 性能评测', '评测覆盖范围', '评测覆盖 14 个数据集、6 类任务与 58 项任务。']
       ]
     },
     data: {
-      title: '脑机数据采集中心',
+      title: 'Omni Data｜脑机接口数据产品与服务',
       intro: '面向脑机接口科研、模型训练和数据集建设，提供数据生产、管理与服务。',
       manual: 'data.html',
       sections: [
@@ -26,12 +56,13 @@
       ]
     },
     hardware: {
-      title: '神经信号采集硬件',
+      title: 'Omni Hardware｜脑机交互硬件',
+      contents: '目录 Contents',
       intro: '用于采集脑电和表面肌电信号的设备及电极。',
       manual: 'hardware.html',
       sections: [
-        ['01', '8通道肌电采集手环', '表面肌电采集', '通过腕部佩戴采集八通道表面肌电信号。', 'hardware-pages/page-05.webp'],
-        ['02', '便携脑电采集系统', '便携式多通道采集', '提供 8、32 与 64 通道配置。', 'hardware-pages/page-07.webp'],
+        ['01', '8 通道肌电采集手环', '表面肌电采集', '通过腕部佩戴采集八通道表面肌电信号。', 'hardware-pages/page-05.webp'],
+        ['02', '便携式脑电采集系统', '便携式多通道采集', '提供 8、32 与 64 通道配置。', 'hardware-pages/page-07.webp'],
         ['03', '柔性电极', '神经电信号采集', '柔性电极用于神经电信号采集场景。', 'hardware-pages/page-09.webp'],
         ['04', '车载脑电头环', '驻车休息场景', '作为车载座椅助眠系统的可选配件，用于驻车休息场景。', 'hardware-pages/page-11.webp']
       ]
@@ -118,9 +149,38 @@
     return asset ? `<figure><img src="manuals/${asset}" alt="${title}原手册图版"><figcaption>原手册图版</figcaption></figure>` : '';
   }
 
+  const topicDiagrams = {
+    model: ['signal', 'interface', 'network', 'stages', 'network', 'benchmark'],
+    data: ['matrix', 'interface', 'infrastructure', 'stages'],
+    hardware: ['wristband', 'acquisition', 'electrode', 'headband']
+  };
+  const diagramLabels = {
+    signal: '神经信号波形', network: '节点关系', matrix: '数据分组',
+    interface: '界面结构', stages: '流程结构', benchmark: '评测矩阵',
+    infrastructure: '设备与数据中心', timeline: '发展时间线', people: '团队成员布局',
+    documents: '文档布局', awards: '资质陈列布局', wristband: '手环结构',
+    acquisition: '便携式采集系统结构', electrode: '柔性电极结构', headband: '脑电头环结构'
+  };
+  const diagramPieces = {
+    signal: 24, network: 5, matrix: 12, interface: 6, stages: 4, benchmark: 16,
+    infrastructure: 3, timeline: 4, people: 3, documents: 3, awards: 3,
+    wristband: 8, acquisition: 8, electrode: 8, headband: 4
+  };
+
+  function wireframe(kind) {
+    return `<figure class="chapter-diagram"><div class="wire wire-${kind}" aria-hidden="true">
+      ${Array.from({ length: diagramPieces[kind] }, (_, index) => `<i style="--index:${index}"></i>`).join('')}
+      </div><figcaption>${diagramLabels[kind]}线框</figcaption></figure>`;
+  }
+
+  function chapterVisual(title, asset, diagram, index, includeArtwork = false) {
+    return wireframe(diagram || topicDiagrams[active][index]) +
+      (asset && includeArtwork ? `<details class="original-figure"><summary>查看原手册图版</summary>${artwork(title, asset)}</details>` : '');
+  }
+
   function directory(product, links) {
-    return `<ol class="chapter-list">${product.sections.map(([number, title], index) => {
-      const label = `<span>${number}</span> ${title}`;
+    return `<ol class="chapter-list ${product.sections.length > 15 ? 'long-directory' : ''}">${product.sections.map(([number, title], index) => {
+      const label = `${number ? `<span>${number}</span> ` : ''}${title}`;
       return `<li class="${number.includes('.') ? 'subchapter' : ''}">${links
         ? `<a href="#section-${index}" data-section="${index}">${label}</a>` : label}</li>`;
     }).join('')}</ol>`;
@@ -132,10 +192,10 @@
 
   function pages(product) {
     return page('left', `<h1>${product.title}</h1><p>${product.intro}</p>`) +
-      page('right', `<h2>目录</h2>${directory(product, false)}`) +
-      product.sections.map(([number, title, detail, copy, asset]) =>
+      page('right', `<h2>${product.contents || '目录'}</h2>${directory(product, false)}`) +
+      product.sections.map(([number, title, detail, copy, asset, diagram], index) =>
         page('left', `<p class="chapter-number">${number}</p><h2>${title}</h2>`) +
-        page('right', `<h3>${detail}</h3><p>${copy}</p>${artwork(title, asset)}`)).join('');
+        page('right', `<h3>${detail || title}</h3>${copy ? `<p>${copy}</p>` : ''}${chapterVisual(title, asset, diagram, index)}`)).join('');
   }
 
   function render(section) {
@@ -197,13 +257,13 @@
       return;
     }
     view.innerHTML = `<div class="research-hero">
-      <div><h1>${product.title}</h1><p>${product.intro}</p></div>
+      <div>${product.headline ? `<p class="hero-product">${product.title}</p>` : ''}<h1>${product.headline || product.title}</h1><p>${product.intro}</p></div>
       <figure><canvas tabindex="0" aria-label="脑部概念可视化。可拖动或使用方向键旋转。"></canvas>
       <figcaption>脑部概念示意 · 拖动或用方向键旋转</figcaption></figure>
-    </div><div class="research-layout"><nav aria-label="章节目录"><h2>目录</h2>${directory(product, true)}</nav>
-    <div>${product.sections.map(([number, title, detail, copy, asset], index) =>
-      `<section id="section-${index}" data-chapter="${index}" class="research-chapter">
-      <p class="chapter-number">${number}</p><h2>${title}</h2><h3>${detail}</h3><p>${copy}</p>${artwork(title, asset)}</section>`).join('')}
+    </div><div class="research-layout"><nav aria-label="章节目录"><h2>${product.contents || '目录'}</h2>${directory(product, true)}</nav>
+    <div>${product.sections.map(([number, title, detail, copy, asset, diagram], index) =>
+      `<section id="section-${index}" data-chapter="${index}" class="research-chapter ${number.includes('.') && active === 'brand' ? 'research-subchapter' : ''}">
+      <p class="chapter-number">${number}</p><h2>${title}</h2>${detail ? `<h3>${detail}</h3>` : ''}${copy ? `<p>${copy}</p>` : ''}${chapterVisual(title, asset, diagram, index, true)}</section>`).join('')}
     ${legacy}</div></div>`;
     brain(view.querySelector('canvas'));
     const chapters = [...view.querySelectorAll('[data-chapter]')];
@@ -215,7 +275,14 @@
     });
     observer = new IntersectionObserver(entries => {
       const current = entries.find(entry => entry.isIntersecting);
-      if (current) positions.set(active, Number(current.target.dataset.chapter));
+      if (current) {
+        const index = Number(current.target.dataset.chapter);
+        positions.set(active, index);
+        view.querySelectorAll('[data-section]').forEach(link => {
+          if (Number(link.dataset.section) === index) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
     }, { rootMargin: '-25% 0px -60% 0px' });
     chapters.forEach(chapter => observer.observe(chapter));
     observer.observe(view.querySelector('.research-hero'));
