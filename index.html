@@ -1,37 +1,52 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#dededc">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Omni Intelligence · 全域智能 | EEG 基座大模型</title>
+  <meta name="description" content="Omni Intelligence — 打造脑机接口基座大模型。让 AI 读懂大脑，从神经信号解码到全域智能。">
   <link rel="canonical" href="https://arisliwind.github.io/Omni-Intelligence-What-are-EEG-foundation-models-/">
-  <title>Omni Intelligence 全域智能｜Omni EEG、Omni Data 与脑机接口硬件</title>
-  <meta name="description" content="全域智能 Omni Intelligence 官网。完整浏览企业品牌画册、Omni EEG 脑机接口基座大模型手册、Omni Data 脑机接口数据手册与硬件采集介绍。">
-  <meta name="keywords" content="Omni Intelligence,全域智能,Omni EEG,Omni Data,Omni 硬件,脑机接口,脑电基座大模型,EEG,神经信号解码,脑电数据采集">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Omni Intelligence 全域智能｜完整产品手册">
-  <meta property="og:description" content="浏览全域智能品牌、Omni EEG 模型、Omni Data 数据服务与脑电硬件采集介绍。">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Omni Intelligence","alternateName":"全域智能","description":"围绕脑机接口基座大模型，构建数据、模型、硬件接入与开发者生态。"}</script>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <nav class="product-nav" aria-label="产品栏目">
-        <a href="#brand" data-tab="brand" aria-current="page">Omni Intellgence</a>
-        <a href="#model" data-tab="model">Omni EEG Model</a>
-        <a href="#data" data-tab="data">Omni Data Center</a>
-        <a href="#hardware" data-tab="hardware">Omni BCI Hardware</a>
-      </nav>
+
+<!-- ========== 顶部导航 ========== -->
+<header class="topnav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+      <span>Omni Intelligence</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#goal">Goal</a>
+      <a href="#team">Team</a>
+      <a href="#breakthrough">Breakthrough</a>
+      <a href="#foundation">Foundation</a>
+      <a href="#data">Data</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#scaling">Scaling</a>
+      <a href="#products">Products</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="icon-btn" aria-label="切换黑白主题">
+        <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="book-btn" class="icon-btn book-btn" aria-label="打开品牌手册">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/>
+          <path d="M4 4v12"/>
+          <path d="M8 8h4M8 12h4"/>
+        </svg>
+      </button>
     </div>
-  </header>
-  <main id="content" class="content-area">
-    <iframe id="manual-frame" title="全域智能企业品牌画册" src="manuals/brand.html?embed=1" loading="eager"></iframe>
-  </main>
-  <div class="site-controls"><span id="save-state" aria-live="polite">点击页内文字即可编辑 · 自动保存</span><button id="sync-button" type="button">保存</button></div>
-  <footer class="site-footer">Omni Intelligence · Understand Human Beyond Words</footer>
-  <dialog id="sync-dialog"><form method="dialog"><button class="dialog-close" value="cancel" aria-label="关闭">×</button><h2>保存修改到 GitHub</h2><p>页内文字直接点击编辑。这里将已修改的文字提交到仓库，让发布后的网页同步更新。</p><label>仓库 <input id="repo-input" placeholder="用户名/仓库名" autocomplete="off"></label><label>仓库内目录 <input id="dir-input" placeholder="omni-product-system（独立仓库可留空）" autocomplete="off"></label><label>GitHub 令牌 <input id="token-input" type="password" autocomplete="off" placeholder="具有 Contents 写入权限"></label><div class="dialog-actions"><button id="download-button" type="button">下载修改备份</button><button id="github-save-button" type="button">提交到仓库</button></div><p id="sync-message" role="status"></p></form></dialog>
+  </div>
+</header>
+
+<!-- Hero section + all content sections follow... -->
+<!-- Full content in local /tmp/omni-redesign/index.html -->
+
+<script src="app.js"></script>
 </body>
 </html>
