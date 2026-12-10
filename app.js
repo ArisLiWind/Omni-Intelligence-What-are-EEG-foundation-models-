@@ -27,6 +27,7 @@
       else tab.removeAttribute('aria-current');
     });
     const brand = key === 'brand-book';
+    document.body.classList.toggle('brand-brochure', brand);
     frame.hidden = !brand;
     document.querySelector('.site-controls').hidden = !brand;
     if (brand) {

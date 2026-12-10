@@ -7,9 +7,30 @@
   section.cover{padding:0!important;overflow:hidden;background:#fff}
   .cover-art{display:block;width:100%;height:100%;object-fit:contain}
 </style>
+<script>
+  function syncBrochureTheme() {
+    document.documentElement.dataset.stageTheme =
+      window.parent.document.documentElement.dataset.theme || 'light';
+  }
+  if (window.parent !== window) {
+    syncBrochureTheme();
+    new MutationObserver(syncBrochureTheme).observe(window.parent.document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+  }
+</script>
 </head>
 <body>
 <link rel="stylesheet" href="manual.css">
+<style>
+  @media screen {
+    html[data-stage-theme], html[data-stage-theme] body.embedded { background: #fff; }
+    html[data-stage-theme="dark"], html[data-stage-theme="dark"] body.embedded { background: #000; }
+    html[data-stage-theme="dark"] .book-controls, html[data-stage-theme="dark"] .book-controls button {
+      color: #fff; background-color: #000;
+    }
+  }
+</style>
 <main>
 
 <!-- 封面 -->

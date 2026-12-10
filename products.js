@@ -82,7 +82,8 @@
 
   function setTheme(dark) {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    theme.textContent = dark ? '纯白主题' : '纯黑主题';
+    theme.textContent = dark ? 'Light' : 'Dark';
+    theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
   }
   setTheme(localStorage.getItem('omni-theme') === 'dark');
   theme.onclick = () => {
@@ -209,7 +210,6 @@
     logo.disabled = !active;
     logo.setAttribute('aria-label', active ? `Omni Intelligence · 切换到${book ? '网页阅读' : '画册翻页'}` : 'Omni Intelligence');
     logo.title = active ? (book ? '切换到网页阅读' : '切换到画册翻页') : '';
-    theme.hidden = !active || book;
     if (!active) {
       view.replaceChildren();
       print.replaceChildren();
@@ -257,21 +257,29 @@
       return;
     }
     view.innerHTML = `<div class="research-hero">
-      <div>${product.headline ? `<p class="hero-product">${product.title}</p>` : ''}<h1>${product.headline || product.title}</h1><p>${product.intro}</p></div>
+      <div class="hero-copy">${product.headline ? `<p class="hero-product">${product.title}</p>` : ''}
+      <h1>${product.headline ? '让 <em>AI</em><br>读懂大脑' : product.title}</h1><p>${product.intro}</p>
+      <button type="button" data-section="0" class="walkthrough">开始阅读 <span aria-hidden="true">↓</span></button></div>
       <figure><canvas tabindex="0" aria-label="脑部概念可视化。可拖动或使用方向键旋转。"></canvas>
       <figcaption>脑部概念示意 · 拖动或用方向键旋转</figcaption></figure>
-    </div><div class="research-layout"><nav aria-label="章节目录"><h2>${product.contents || '目录'}</h2>${directory(product, true)}</nav>
-    <div>${product.sections.map(([number, title, detail, copy, asset, diagram], index) =>
-      `<section id="section-${index}" data-chapter="${index}" class="research-chapter ${number.includes('.') && active === 'brand' ? 'research-subchapter' : ''}">
-      <p class="chapter-number">${number}</p><h2>${title}</h2>${detail ? `<h3>${detail}</h3>` : ''}${copy ? `<p>${copy}</p>` : ''}${chapterVisual(title, asset, diagram, index, true)}</section>`).join('')}
-    ${legacy}</div></div>`;
+    </div><article class="research-layout">${active === 'hardware' ? `<div class="inline-contents"><h2>${product.contents}</h2>${directory(product, true)}</div>` : ''}
+    ${product.sections.map(([number, title, detail, copy, asset, diagram], index) => {
+      const subchapter = number.includes('.') && active === 'brand';
+      const heading = subchapter ? 'h3' : 'h2';
+      return `<section id="section-${index}" data-chapter="${index}" class="research-chapter ${subchapter ? 'research-subchapter' : ''}">
+        <div class="chapter-copy">${number ? `<p class="chapter-number">${number}</p>` : ''}
+        <${heading}>${title}</${heading}>${detail ? `<p class="chapter-detail">${detail}</p>` : ''}
+        ${copy ? `<p>${copy}</p>` : ''}</div>
+        ${chapterVisual(title, asset, diagram, index, true)}</section>`;
+    }).join('')}
+    ${legacy}</article>`;
     brain(view.querySelector('canvas'));
     const chapters = [...view.querySelectorAll('[data-chapter]')];
-    const go = index => chapters[index]?.scrollIntoView({ block: 'start' });
+    const go = (index, behavior = 'instant') => chapters[index]?.scrollIntoView({ block: 'start', behavior });
     view.querySelectorAll('[data-section]').forEach(link => link.onclick = event => {
       event.preventDefault();
       positions.set(active, Number(link.dataset.section));
-      go(Number(link.dataset.section));
+      go(Number(link.dataset.section), matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
     });
     observer = new IntersectionObserver(entries => {
       const current = entries.find(entry => entry.isIntersecting);
