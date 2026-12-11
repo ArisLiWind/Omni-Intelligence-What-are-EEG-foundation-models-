@@ -30,6 +30,8 @@
 
 ### Omni EEG 模型手册
 
+[打开 Omni EEG 模型手册](https://arisliwind.github.io/Omni-Intelligence-What-are-EEG-foundation-models-/#model)
+
 | 页码 | 主题 |
 | --- | --- |
 | 03 | Omni EEG 基座大模型 |
@@ -39,6 +41,7 @@
 | 07 | 1.4 模型预训练及微调服务 |
 | 08 | Omni Agents |
 | 09 | OmniEEG-Bench 评测 |
+| 10–11 | Omni-EEG 模型概览与神经信号解码 |
 
 ### Omni Data 产品手册
 
