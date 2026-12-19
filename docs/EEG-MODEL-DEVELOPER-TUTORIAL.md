@@ -113,6 +113,8 @@ Braindecode 提供数据集、窗口化、增强和常用 EEG 架构。实践时
 
 目前最适合继续跟进的公开入口是 [Braindecode #1201](https://github.com/braindecode/braindecode/issues/1201)，它明确列出了将新的 EEG foundation model 和监督基线接入统一评测的工作项。提交前应先与维护者确认模型优先级、权重许可和验收标准。
 
+截至本教程更新，#1201 已给出适合作为首个贡献的候选。TMSA-Net 使用 MIT 许可，适合先做 CPU 输出和梯度对齐。TFM-Tokenizer 的代码和权重均标注 MIT，但它使用 200 Hz STFT、`n_fft=200`、hop 100，并把输入通道限制为 16。实现前应在 issue 中确认 checkpoint、预处理和维护者希望的 API，再开始移植。
+
 ## 9. 开发完成检查表
 
 - [ ] 数据许可、模型许可和 checkpoint 来源已记录。
